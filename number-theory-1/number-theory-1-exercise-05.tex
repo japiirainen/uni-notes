@@ -179,4 +179,29 @@
   primitiivinen juuri modulo \(p\).
 \end{exercise}
 
+\begin{solution}
+  Olkoon \(b = p - a^2\). Koska \(1 < a < p - 1\), pätee \(p \nmid a\).
+  Eukleideen lemman nojalla \(p \nmid a^2\), joten \(p \nmid b\).
+  Fermat'n pienen lauseen nojalla \(b^{p-1} \equiv 1 \pod{p}\), joten
+  \(\ord_p(b) \mid p-1\). Koska \(p-1 = 2q\) ja \(q \in \PP\), saadaan
+  \(\ord_p(b) \in \set{1, 2, q, 2q}\).
+
+  Koska \(q\) on pariton ja \(2q = p-1\), Fermat'n pieni lause antaa
+  \[
+    b^q \equiv (-a^2)^q = (-1)^q a^{2q} = -a^{p-1} \equiv -1 \pod{p}.
+  \]
+  Täten \(\ord_p(b) \notin \set{1, q}\).
+
+  Jos \(\ord_p(b) = 2\), niin \(b^2 \equiv 1 \pod{p}\) ja siten
+  \((b - 1)(b + 1) \equiv 0 \pod{p}\). Koska \(p\) on alkuluku ja
+  \(b \not\equiv 1 \pod{p}\), tästä seuraa \(b \equiv -1 \pod{p}\).
+  Koska \(b \equiv -a^2 \pod{p}\), saadaan \(a^2 \equiv 1 \pod{p}\), eli
+  \((a - 1)(a + 1) \equiv 0 \pod{p}\). Eukleideen lemman nojalla \(p\)
+  jakaisi luvun \(a - 1\) tai \(a + 1\). Tämä on mahdotonta, sillä
+  \(0 < a - 1 < a + 1 < p\).
+
+  Siis \(\ord_p(b) = 2q = p - 1\), joten \(b\) on primitiivinen juuri
+  modulo \(p\).
+\end{solution}
+
 \end{document}
