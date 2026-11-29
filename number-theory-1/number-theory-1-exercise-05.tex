@@ -158,9 +158,20 @@
 
 \begin{exercise}
   Olkoon \(g\) primitiivinen juuri modulo \(p\), missä \(p\) on alkuluku.
-  Osoita, että \(g^j \equiv g^i \pmod{p}\) jos ja vain jos
-  \(j \equiv i \pmod{p-1}\).
+  Osoita, että \(g^j \equiv g^i \pod{p}\) jos ja vain jos
+  \(j \equiv i \pod{p-1}\).
 \end{exercise}
+
+\begin{solution}
+  Koska \(g\) on primitiivinen juuri modulo \(p\), pätee \(\ord_p(g)=p-1\).
+  Oletetaan, että \(g^j \equiv g^i \pod{p}\). Koska \(g\) on kääntyvä
+  modulo \(p\), saadaan \(g^{j-i} \equiv 1 \pod{p}\).
+  Siis \(\ord_p(g) \mid j-i\), eli \(j \equiv i \pod{p-1}\).
+
+  Oletetaan kääntäen, että \(j \equiv i \pod{p-1}\). Tällöin
+  \(p-1 \mid j-i\), joten \(g^{j-i} \equiv 1 \pod{p}\).
+  Kertomalla puolittain luvulla \(g^i\) saadaan \(g^j \equiv g^i \pod{p}\).
+\end{solution}
 
 \begin{exercise}
   Olkoot \(p\) ja \(q\) parittomia alkulukuja, \(p = 2q + 1\) sekä \(a\)
