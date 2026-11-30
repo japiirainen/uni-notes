@@ -1,0 +1,108 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Lineaarialgebra ja matriisilaskenta I\\Harjoitus 6}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Lineaarialgebra ja matriisilaskenta I}{Harjoitus 6}
+
+\begin{exercise}
+  Tutki, onko matriisi
+  \[
+    A=
+    \begin{bmatrix}
+      0 & 0 & 1 & 0 & 2 \\
+      5 & 4 & 3 & 2 & 1 \\
+      1 & 3 & 5 & 0 & 7 \\
+      2 & 0 & 4 & 0 & 6 \\
+      0 & 0 & 3 & 0 & 4
+    \end{bmatrix}\in\RR^{5\times 5}
+  \]
+  kääntyvä. Jos näin on, niin mikä on \(A\):n käänteismatriisin
+  \(A^{-1}\) determinantti?
+\end{exercise}
+
+\begin{exercise}
+  Määritä matriisin
+  \[
+    A=
+    \begin{bmatrix}
+      4 & -5 & 1 \\
+      1 & 0 & -1 \\
+      0 & 1 & -1
+    \end{bmatrix}
+  \]
+  ominaisarvot ja niihin liittyvät ominaisavaruudet.
+\end{exercise}
+
+\begin{exercise}
+  \leavevmode
+  \begin{enumerate}[label=(\alph*), leftmargin=*]
+    \item Olkoon \(A\in\RR^{n\times n}\) diagonalisoituva matriisi ja
+      \(P\) sellainen säännöllinen matriisi, että \(D=P^{-1}AP\) on
+      lävistäjämatriisi. Osoita, että \(A^k=PD^kP^{-1}\), \(k\in\NN\).
+    \item Osoita, että lävistäjämatriisille
+      \[
+        D=
+        \begin{bmatrix}
+          d_1 & 0 & \cdots & 0 \\
+          0 & d_2 & \cdots & 0 \\
+          \vdots & \vdots & \ddots & \vdots \\
+          0 & 0 & \cdots & d_n
+        \end{bmatrix}
+        \quad\text{pätee}\quad
+        D^k=
+        \begin{bmatrix}
+          d_1^k & 0 & \cdots & 0 \\
+          0 & d_2^k & \cdots & 0 \\
+          \vdots & \vdots & \ddots & \vdots \\
+          0 & 0 & \cdots & d_n^k
+        \end{bmatrix},\quad k\in\NN.
+      \]
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+  Laske \(A^9\), kun
+  \(A=
+    \begin{bmatrix}
+      3 & -5 \\
+      1 & -3
+  \end{bmatrix}\).
+\end{exercise}
+
+\begin{exercise}
+  Tutki, onko matriisi
+  \[
+    \text{(a)}\quad A=
+    \begin{bmatrix}
+      -1 & 0 & 1 \\
+      -1 & 3 & 0 \\
+      -4 & 13 & -1
+    \end{bmatrix},
+    \qquad
+    \text{(b)}\quad A=
+    \begin{bmatrix}
+      -1 & 4 & -2 \\
+      -3 & 4 & 0 \\
+      -3 & 1 & 3
+    \end{bmatrix}
+  \]
+  diagonalisoituva.
+\end{exercise}
+
+\begin{exercise}
+  Jatkoa edelliseen tehtävään 5. Jos kohdassa (a) tai (b) matriisi
+  \(A\) on diagonalisoituva, niin määritä matriisi \(P\), joka
+  diagonalisoi \(A\):n, ja laske \(P^{-1}AP\).
+\end{exercise}
+
+\end{document}
