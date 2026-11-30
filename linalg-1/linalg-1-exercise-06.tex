@@ -30,6 +30,56 @@
   \(A^{-1}\) determinantti?
 \end{exercise}
 
+\begin{solution}
+  Lauseen 5.9.4 nojalla neliömatriisin \(M=[m_{k\ell}]\in\RR^{n\times n}\)
+  determinantti voidaan kehittää sarakkeen \(\ell\) suhteen kaavalla
+  \[
+    \det M=\sum_{k=1}^{n}(-1)^{k+\ell}m_{k\ell}\det M|_{k\ell},
+  \]
+  missä \(M|_{k\ell}\) saadaan poistamalla \(M\):stä rivi \(k\) ja
+  sarake \(\ell\).
+
+  Merkitään \(B=A|_{24}\) ja \(C=B|_{22}\). Valitaan matriiseille
+  \(A\), \(B\) ja \(C\) vastaavasti sarakkeet \(4\), \(2\) ja \(1\).
+  Kussakin valitussa sarakkeessa on vain yksi nollasta poikkeava alkio.
+  \[
+    \begin{aligned}
+      \det A
+      &= \sum_{k=1}^{5}(-1)^{k+4}a_{k4}\det A|_{k4}
+      = (-1)^{2+4}\cdot 2
+      \begin{vmatrix}
+        0 & 0 & 1 & 2 \\
+        1 & 3 & 5 & 7 \\
+        2 & 0 & 4 & 6 \\
+        0 & 0 & 3 & 4
+      \end{vmatrix}
+      = 2\det B, \\
+      \det B
+      &= \sum_{k=1}^{4}(-1)^{k+2}b_{k2}\det B|_{k2}
+      = (-1)^{2+2}\cdot 3
+      \begin{vmatrix}
+        0 & 1 & 2 \\
+        2 & 4 & 6 \\
+        0 & 3 & 4
+      \end{vmatrix}
+      = 3\det C, \\
+      \det C
+      &= \sum_{k=1}^{3}(-1)^{k+1}c_{k1}\det C|_{k1}
+      = (-1)^{2+1}\cdot 2
+      \begin{vmatrix}
+        1 & 2 \\
+        3 & 4
+      \end{vmatrix}
+      = (-2)(4-6).
+    \end{aligned}
+  \]
+  Siis \(\det A=2\cdot 3\cdot(-2)(4-6)=24\). Koska \(\det A\ne 0\),
+  matriisi \(A\) on kääntyvä ja
+  \[
+    \det(A^{-1})=\frac{1}{\det A}=\frac{1}{24}.\qedhere
+  \]
+\end{solution}
+
 \begin{exercise}
   Määritä matriisin
   \[
