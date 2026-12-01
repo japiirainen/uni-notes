@@ -313,6 +313,54 @@
   \end{enumerate}
 \end{exercise}
 
+\begin{solution}
+  \leavevmode\par
+  \begin{enumerate}[label=(\alph*), leftmargin=*]
+    \item Kun \(k=0\), saadaan \(PD^0P^{-1}=PIP^{-1}=I=A^0\).
+      Kun \(k=1\), yhtälöstä \(D=P^{-1}AP\) seuraa
+      \[
+        PDP^{-1}=P(P^{-1}AP)P^{-1}=A.
+      \]
+      Olkoon \(k\ge 2\) ja oletetaan, että \(A^{k-1}=PD^{k-1}P^{-1}\).
+      Tällöin
+      \[
+        \begin{aligned}
+          A^k
+          &= A^{k-1}A \\
+          &= (PD^{k-1}P^{-1})(PDP^{-1}) \\
+          &= PD^{k-1}(P^{-1}P)DP^{-1} \\
+          &= PD^kP^{-1}.
+        \end{aligned}
+      \]
+      Induktioperiaatteen nojalla väite pätee kaikilla \(k\in\NN\).
+
+    \item Kun \(k=0\), pätee \(D^0=I\). Oikean puolen matriisi on
+      myös \(I\), sillä \(d_i^0=1\) tyhjän tulon määritelmän mukaan
+      myös silloin, kun \(d_i=0\). Kun \(k=1\), väite seuraa
+      yhtälöstä \(D^1=D\).
+
+      Olkoon \(k\ge 2\) ja oletetaan, että \(D^{k-1}\) on
+      lävistäjämatriisi, jonka lävistäjäalkiot ovat
+      \(d_1^{k-1},\ldots,d_n^{k-1}\). Matriisitulon määritelmän 2.3.1
+      nojalla
+      \[
+        (D^k)_{ji}
+        = \sum_{\ell=1}^{n}(D^{k-1})_{j\ell}D_{\ell i}
+        = (D^{k-1})_{ji}d_i
+        =
+        \begin{cases}
+          d_i^k, & \text{kun } j=i, \\
+          0, & \text{kun } j\ne i.
+        \end{cases}
+      \]
+      Summasta jää vain termi \(\ell=i\), sillä \(D\) on
+      lävistäjämatriisi. Viimeinen yhtäsuuruus seuraa
+      induktio-oletuksesta. Siis \(D^k\) on lävistäjämatriisi, jonka
+      lävistäjäalkiot ovat \(d_1^k,\ldots,d_n^k\).
+      Induktioperiaatteen nojalla väite pätee kaikilla \(k\in\NN\).
+  \end{enumerate}
+\end{solution}
+
 \begin{exercise}
   Laske \(A^9\), kun
   \(A=
