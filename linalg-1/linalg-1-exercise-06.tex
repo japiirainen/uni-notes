@@ -706,30 +706,32 @@
       \]
       Siis \(x=\tfrac14 z\) ja \(y=\tfrac34 z\).
 
-      Kussakin tapauksessa \(z\) on vapaa. Valitsemalla \(z=1\),
-      \(z=3\) ja \(z=4\) saadaan ominaisarvoja \(1\), \(2\) ja \(3\)
-      vastaavat ominaisvektorit
+      Kussakin tapauksessa \(z\) on vapaa, joten ominaisavaruudet ovat
       \[
-        v_1=
-        \begin{bmatrix}
-          1 \\ 1 \\ 1
-        \end{bmatrix},
+        E(1,A)=\operatorname{Sp}\!\left(
+          \begin{bmatrix}
+            1 \\ 1 \\ 1
+          \end{bmatrix}
+        \right),
         \quad
-        v_2=
-        \begin{bmatrix}
-          2 \\ 3 \\ 3
-        \end{bmatrix},
-        \quad
-        v_3=
-        \begin{bmatrix}
-          1 \\ 3 \\ 4
-        \end{bmatrix}.
+        E(2,A)=\operatorname{Sp}\!\left(
+          \begin{bmatrix}
+            2 \\ 3 \\ 3
+          \end{bmatrix}
+        \right)
+        \quad\text{ja}\quad
+        E(3,A)=\operatorname{Sp}\!\left(
+          \begin{bmatrix}
+            1 \\ 3 \\ 4
+          \end{bmatrix}
+        \right).
       \]
 
-      Olkoon \(P=[v_1\ v_2\ v_3]\). Vähennetään kolmannesta rivistä
-      toinen rivi. Lineaarisuus kolmannen rivin suhteen antaa kahden
-      determinantin erotuksen. Vähennettävä determinantti on nolla,
-      koska sen toinen ja kolmas rivi ovat samat. Saadaan
+      Valitaan \(P\):n sarakkeiksi nämä kolme ominaisvektoria samassa
+      järjestyksessä. Vähennetään kolmannesta rivistä toinen rivi.
+      Lineaarisuus kolmannen rivin suhteen antaa kahden determinantin
+      erotuksen. Vähennettävä determinantti on nolla, koska sen
+      toinen ja kolmas rivi ovat samat. Saadaan
       \[
         \det P=
         \begin{vmatrix}
@@ -750,7 +752,7 @@
         \end{vmatrix}
         =3-2=1.
       \]
-      Koska \(\det P\ne 0\), ominaisvektorit \((v_1,v_2,v_3)\)
+      Koska \(\det P\ne 0\), matriisin \(P\) sarakkeet
       muodostavat avaruuden \(\RR^{3\times 1}\) kannan.
       Korollaarin 6.4.8 nojalla \(A\) on diagonalisoituva.
   \end{enumerate}
