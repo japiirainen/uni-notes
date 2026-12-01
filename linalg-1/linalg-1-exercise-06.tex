@@ -489,7 +489,8 @@
 \begin{solution}
   \leavevmode\par
   \begin{enumerate}[label=(\alph*), leftmargin=*]
-    \item Kehitetään determinantti ensimmäisen rivin suhteen.
+    \item Kehitetään determinantti kolmannen sarakkeen suhteen
+      lauseen 5.9.4 nojalla.
       \[
         \begin{aligned}
           \det(A-\lambda I)
@@ -500,17 +501,16 @@
             -4 & 13 & -1-\lambda
           \end{vmatrix} \\
           &=
-          (-1-\lambda)
-          \begin{vmatrix}
-            3-\lambda & 0 \\
-            13 & -1-\lambda
-          \end{vmatrix}
-          +
           \begin{vmatrix}
             -1 & 3-\lambda \\
             -4 & 13
+          \end{vmatrix}
+          +(-1-\lambda)
+          \begin{vmatrix}
+            -1-\lambda & 0 \\
+            -1 & 3-\lambda
           \end{vmatrix} \\
-          &=(3-\lambda)(-1-\lambda)^2-13+4(3-\lambda) \\
+          &=-13+4(3-\lambda)+(3-\lambda)(-1-\lambda)^2 \\
           &=-\lambda^3+\lambda^2+\lambda+2 \\
           &=-(\lambda-2)(\lambda^2+\lambda+1).
         \end{aligned}
@@ -549,7 +549,8 @@
       muodostaa koko sarakeavaruuden kantaa. Korollaarin 6.4.8 nojalla
       \(A\) ei ole diagonalisoituva.
 
-    \item Kehitetään determinantti toisen rivin suhteen.
+    \item Kehitetään determinantti kolmannen sarakkeen suhteen
+      lauseen 5.9.4 nojalla.
       \[
         \begin{aligned}
           \det(A-\lambda I)
@@ -560,18 +561,18 @@
             -3 & 1 & 3-\lambda
           \end{vmatrix} \\
           &=
-          3
+          -2
           \begin{vmatrix}
-            4 & -2 \\
-            1 & 3-\lambda
+            -3 & 4-\lambda \\
+            -3 & 1
           \end{vmatrix}
-          +(4-\lambda)
+          +(3-\lambda)
           \begin{vmatrix}
-            -1-\lambda & -2 \\
-            -3 & 3-\lambda
+            -1-\lambda & 4 \\
+            -3 & 4-\lambda
           \end{vmatrix} \\
-          &=3\bigl(4(3-\lambda)+2\bigr)
-          +(4-\lambda)\bigl((-1-\lambda)(3-\lambda)-6\bigr) \\
+          &=-2\bigl(-3+3(4-\lambda)\bigr)
+          +(3-\lambda)\bigl((-1-\lambda)(4-\lambda)+12\bigr) \\
           &=-\lambda^3+6\lambda^2-11\lambda+6 \\
           &=-(\lambda-1)(\lambda^2-5\lambda+6) \\
           &=-(\lambda-1)(\lambda-2)(\lambda-3).
@@ -728,32 +729,37 @@
       \]
 
       Valitaan \(P\):n sarakkeiksi nämä kolme ominaisvektoria samassa
-      järjestyksessä. Vähennetään kolmannesta rivistä toinen rivi.
-      Lineaarisuus kolmannen rivin suhteen antaa kahden determinantin
-      erotuksen. Vähennettävä determinantti on nolla, koska sen
-      toinen ja kolmas rivi ovat samat. Saadaan
+      järjestyksessä. Kehitetään \(\det P\) ensimmäisen sarakkeen
+      suhteen lauseen 5.9.4 nojalla.
       \[
-        \det P=
-        \begin{vmatrix}
-          1 & 2 & 1 \\
-          1 & 3 & 3 \\
-          1 & 3 & 4
-        \end{vmatrix}
-        =
-        \begin{vmatrix}
-          1 & 2 & 1 \\
-          1 & 3 & 3 \\
-          0 & 0 & 1
-        \end{vmatrix}
-        =
-        \begin{vmatrix}
-          1 & 2 \\
-          1 & 3
-        \end{vmatrix}
-        =3-2=1.
+        \begin{aligned}
+          \det P
+          &=
+          \begin{vmatrix}
+            1 & 2 & 1 \\
+            1 & 3 & 3 \\
+            1 & 3 & 4
+          \end{vmatrix} \\
+          &=
+          \begin{vmatrix}
+            3 & 3 \\
+            3 & 4
+          \end{vmatrix}
+          -
+          \begin{vmatrix}
+            2 & 1 \\
+            3 & 4
+          \end{vmatrix}
+          +
+          \begin{vmatrix}
+            2 & 1 \\
+            3 & 3
+          \end{vmatrix}
+          =3-5+3=1.
+        \end{aligned}
       \]
-      Koska \(\det P\ne 0\), matriisin \(P\) sarakkeet
-      muodostavat avaruuden \(\RR^{3\times 1}\) kannan.
+      Lauseen 5.8.2 nojalla \(P\) on kääntyvä, joten lauseen 3.10.1
+      nojalla sen sarakkeet muodostavat avaruuden \(\RR^{3\times 1}\) kannan.
       Korollaarin 6.4.8 nojalla \(A\) on diagonalisoituva.
   \end{enumerate}
 \end{solution}
