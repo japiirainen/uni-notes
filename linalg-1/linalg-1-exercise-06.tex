@@ -766,8 +766,9 @@
 
 \begin{solution}
   Tehtävän 5 perusteella vain kohdan (b) matriisi \(A\) on
-  diagonalisoituva. Valitaan \(P\):n sarakkeiksi ominaisarvoja \(1\),
-  \(2\) ja \(3\) vastaavat ominaisvektorit \(v_1,v_2,v_3\).
+  diagonalisoituva. Valitaan \(P\):n sarakkeiksi tehtävässä 5(b)
+  löydetyt ominaisvektorit \(v_1,v_2,v_3\), jotka vastaavat ominaisarvoja
+  \(1,2,3\) tässä järjestyksessä.
   \[
     P=
     \begin{bmatrix}
@@ -780,70 +781,14 @@
       1 & 3 & 4
     \end{bmatrix}.
   \]
-  Tehtävässä 5 saatiin \(\det P=1\), joten \(P\) on kääntyvä.
-  Lemman 2.3.8 nojalla tulon \(AP\) sarakkeet ovat \(Av_1\),
-  \(Av_2\) ja \(Av_3\). Esimerkiksi toinen sarake saadaan laskemalla
+  Tehtävässä 5(b) saatiin \(\det P=1\), joten \(P\) on kääntyvä.
+  Lauseen 3.10.1 nojalla sen sarakkeet muodostavat avaruuden
+  \(\RR^{3\times 1}\) kannan. Lauseen 6.4.4 nojalla
+  \(A=PDP^{-1}\), missä \(D\) on diagonaalimatriisi, jonka
+  diagonaalilla ovat ominaisarvot \(1,2,3\) tässä järjestyksessä.
+  Siis
   \[
-    Av_2=
-    \begin{bmatrix}
-      -1 & 4 & -2 \\
-      -3 & 4 & 0 \\
-      -3 & 1 & 3
-    \end{bmatrix}
-    \begin{bmatrix}
-      2 \\ 3 \\ 3
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-      -2+12-6 \\
-      -6+12 \\
-      -6+3+9
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-      4 \\ 6 \\ 6
-    \end{bmatrix}
-    =2v_2.
-  \]
-  Koska \(Av_1=v_1\) ja \(Av_3=3v_3\), saadaan
-  \[
-    AP=
-    \begin{bmatrix}
-      v_1 & 2v_2 & 3v_3
-    \end{bmatrix}
-    =
-    \begin{bmatrix}
-      1 & 4 & 3 \\
-      1 & 6 & 9 \\
-      1 & 6 & 12
-    \end{bmatrix}.
-  \]
-
-  Asetetaan ominaisarvot diagonaalille samaan järjestykseen kuin
-  niitä vastaavat ominaisvektorit ovat \(P\):n sarakkeissa.
-  \[
-    D=
-    \begin{bmatrix}
-      1 & 0 & 0 \\
-      0 & 2 & 0 \\
-      0 & 0 & 3
-    \end{bmatrix}.
-  \]
-  Tulon \(PD\) toinen sarake saadaan kertomalla \(D\):n toinen
-  sarake vasemmalta matriisilla \(P\). Sarakkeen alkiot ovat
-  \(P\):n sarakkeiden kertoimet, joten
-  \[
-    P
-    \begin{bmatrix}
-      0 \\ 2 \\ 0
-    \end{bmatrix}
-    =0v_1+2v_2+0v_3=2v_2.
-  \]
-  Samalla tavalla \(PD\):n ensimmäinen sarake on \(v_1\) ja kolmas
-  sarake on \(3v_3\). Siis \(AP=PD\). Kertomalla yhtälö vasemmalta
-  matriisilla \(P^{-1}\) saadaan
-  \[
-    P^{-1}AP=P^{-1}(PD)=(P^{-1}P)D=ID=D=
+    P^{-1}AP=P^{-1}(PDP^{-1})P=(P^{-1}P)D(P^{-1}P)=D=
     \begin{bmatrix}
       1 & 0 & 0 \\
       0 & 2 & 0 \\
