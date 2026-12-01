@@ -370,6 +370,102 @@
   \end{bmatrix}\).
 \end{exercise}
 
+\begin{solution}
+  Määritetään ominaisarvot yhtälöstä \(\det(A-\lambda I)=0\). Saadaan
+  \[
+    \det(A-\lambda I)
+    =
+    \begin{vmatrix}
+      3-\lambda & -5 \\
+      1 & -3-\lambda
+    \end{vmatrix}
+    =(3-\lambda)(-3-\lambda)+5
+    =\lambda^2-4=(\lambda-2)(\lambda+2).
+  \]
+  Ominaisarvot ovat siis \(2\) ja \(-2\). Ratkaistaan yhtälö
+  \((A-\lambda I)v=0\) kummallekin ominaisarvolle.
+  \[
+    \begin{aligned}
+      A-2I
+      &=
+      \begin{bmatrix}
+        1 & -5 \\
+        1 & -5
+      \end{bmatrix}
+      \xrightarrow{R_2\gets R_2-R_1}
+      \begin{bmatrix}
+        1 & -5 \\
+        0 & 0
+      \end{bmatrix},
+      & E(2,A)&=\operatorname{Sp}\!\left(
+        \begin{bmatrix}5\\1
+      \end{bmatrix}\right),
+      \\[4pt]
+      A+2I
+      &=
+      \begin{bmatrix}
+        5 & -5 \\
+        1 & -1
+      \end{bmatrix}
+      \xrightarrow{R_1\gets R_1-5R_2}
+      \begin{bmatrix}
+        0 & 0 \\
+        1 & -1
+      \end{bmatrix},
+      & E(-2,A)&=\operatorname{Sp}\!\left(
+        \begin{bmatrix}1\\1
+      \end{bmatrix}\right).
+    \end{aligned}
+  \]
+
+  Valitaan \(P\):n sarakkeiksi ominaisvektorit samassa järjestyksessä
+  kuin niitä vastaavat ominaisarvot ovat \(D\):n lävistäjällä.
+  \[
+    P=
+    \begin{bmatrix}
+      5 & 1 \\
+      1 & 1
+    \end{bmatrix},
+    \qquad
+    D=
+    \begin{bmatrix}
+      2 & 0 \\
+      0 & -2
+    \end{bmatrix}.
+  \]
+  Koska \(\det P=5\cdot 1-1\cdot 1=4\), matriisi \(P\) on
+  kääntyvä ja sen sarakkeet muodostavat avaruuden \(\RR^{2\times1}\)
+  kannan. Lauseen 6.4.4 nojalla \(A=PDP^{-1}\), missä
+  \[
+    P^{-1}=\frac14
+    \begin{bmatrix}
+      1 & -1 \\
+      -1 & 5
+    \end{bmatrix}.
+  \]
+  Tehtävän 3 nojalla \(A^9=PD^9P^{-1}\), joten
+  \[
+    A^9=\frac14
+    \begin{bmatrix}
+      5 & 1 \\
+      1 & 1
+    \end{bmatrix}
+    \begin{bmatrix}
+      512 & 0 \\
+      0 & -512
+    \end{bmatrix}
+    \begin{bmatrix}
+      1 & -1 \\
+      -1 & 5
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      768 & -1280 \\
+      256 & -768
+    \end{bmatrix}.\qedhere
+  \]
+\end{solution}
+
 \begin{exercise}
   Tutki, onko matriisi
   \[
