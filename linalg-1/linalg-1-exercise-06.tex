@@ -340,7 +340,7 @@
       yhtälöstä \(D^1=D\).
 
       Olkoon \(k\ge 2\) ja oletetaan, että \(D^{k-1}\) on
-      lävistäjämatriisi, jonka lävistäjäalkiot ovat
+      diagonaalimatriisi, jonka diagonaalialkiot ovat
       \(d_1^{k-1},\ldots,d_n^{k-1}\). Matriisitulon määritelmän 2.3.1
       nojalla
       \[
@@ -354,9 +354,9 @@
         \end{cases}
       \]
       Summasta jää vain termi \(\ell=i\), sillä \(D\) on
-      lävistäjämatriisi. Viimeinen yhtäsuuruus seuraa
-      induktio-oletuksesta. Siis \(D^k\) on lävistäjämatriisi, jonka
-      lävistäjäalkiot ovat \(d_1^k,\ldots,d_n^k\).
+      diagonaalimatriisi. Viimeinen yhtäsuuruus seuraa
+      induktio-oletuksesta. Siis \(D^k\) on diagonaalimatriisi, jonka
+      diagonaalialkiot ovat \(d_1^k,\ldots,d_n^k\).
       Induktioperiaatteen nojalla väite pätee kaikilla \(k\in\NN\).
   \end{enumerate}
 \end{solution}
@@ -419,7 +419,7 @@
   \]
 
   Valitaan \(P\):n sarakkeiksi ominaisvektorit samassa järjestyksessä
-  kuin niitä vastaavat ominaisarvot ovat \(D\):n lävistäjällä.
+  kuin niitä vastaavat ominaisarvot ovat \(D\):n diagonaalilla.
   \[
     P=
     \begin{bmatrix}
@@ -763,5 +763,93 @@
   \(A\) on diagonalisoituva, niin määritä matriisi \(P\), joka
   diagonalisoi \(A\):n, ja laske \(P^{-1}AP\).
 \end{exercise}
+
+\begin{solution}
+  Tehtävän 5 perusteella vain kohdan (b) matriisi \(A\) on
+  diagonalisoituva. Valitaan \(P\):n sarakkeiksi ominaisarvoja \(1\),
+  \(2\) ja \(3\) vastaavat ominaisvektorit \(v_1,v_2,v_3\).
+  \[
+    P=
+    \begin{bmatrix}
+      v_1 & v_2 & v_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      1 & 2 & 1 \\
+      1 & 3 & 3 \\
+      1 & 3 & 4
+    \end{bmatrix}.
+  \]
+  Tehtävässä 5 saatiin \(\det P=1\), joten \(P\) on kääntyvä.
+  Lemman 2.3.8 nojalla tulon \(AP\) sarakkeet ovat \(Av_1\),
+  \(Av_2\) ja \(Av_3\). Esimerkiksi toinen sarake saadaan laskemalla
+  \[
+    Av_2=
+    \begin{bmatrix}
+      -1 & 4 & -2 \\
+      -3 & 4 & 0 \\
+      -3 & 1 & 3
+    \end{bmatrix}
+    \begin{bmatrix}
+      2 \\ 3 \\ 3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      -2+12-6 \\
+      -6+12 \\
+      -6+3+9
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      4 \\ 6 \\ 6
+    \end{bmatrix}
+    =2v_2.
+  \]
+  Koska \(Av_1=v_1\) ja \(Av_3=3v_3\), saadaan
+  \[
+    AP=
+    \begin{bmatrix}
+      v_1 & 2v_2 & 3v_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      1 & 4 & 3 \\
+      1 & 6 & 9 \\
+      1 & 6 & 12
+    \end{bmatrix}.
+  \]
+
+  Asetetaan ominaisarvot diagonaalille samaan järjestykseen kuin
+  niitä vastaavat ominaisvektorit ovat \(P\):n sarakkeissa.
+  \[
+    D=
+    \begin{bmatrix}
+      1 & 0 & 0 \\
+      0 & 2 & 0 \\
+      0 & 0 & 3
+    \end{bmatrix}.
+  \]
+  Tulon \(PD\) toinen sarake saadaan kertomalla \(D\):n toinen
+  sarake vasemmalta matriisilla \(P\). Sarakkeen alkiot ovat
+  \(P\):n sarakkeiden kertoimet, joten
+  \[
+    P
+    \begin{bmatrix}
+      0 \\ 2 \\ 0
+    \end{bmatrix}
+    =0v_1+2v_2+0v_3=2v_2.
+  \]
+  Samalla tavalla \(PD\):n ensimmäinen sarake on \(v_1\) ja kolmas
+  sarake on \(3v_3\). Siis \(AP=PD\). Kertomalla yhtälö vasemmalta
+  matriisilla \(P^{-1}\) saadaan
+  \[
+    P^{-1}AP=P^{-1}(PD)=(P^{-1}P)D=ID=D=
+    \begin{bmatrix}
+      1 & 0 & 0 \\
+      0 & 2 & 0 \\
+      0 & 0 & 3
+    \end{bmatrix}.\qedhere
+  \]
+\end{solution}
 
 \end{document}
