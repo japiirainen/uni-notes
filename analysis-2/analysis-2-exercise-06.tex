@@ -137,6 +137,26 @@
   Määritä funktion \(f\) suurin ja pienin arvo.
 \end{exercise}
 
+\begin{solution}
+  Polynomina \(f\) on jatkuva välillä \([0, 4]\) ja derivoituva
+  välillä \((0, 4)\). Täten \(f\) saavuttaa suurimman ja
+  pienimmän arvonsa välin päätepisteissä tai derivaatan nollakohdissa.
+  Välillä \((0, 4)\) pätee
+  \[
+    f'(x) = x^2 + \frac{1}{2}x - \frac{1}{2}
+    = (x + 1)\left(x - \frac{1}{2}\right).
+  \]
+  Tekijöiden nollakohdista \(-1\) ja \(\frac{1}{2}\) vain
+  \(\frac{1}{2}\) kuuluu välille \((0, 4)\). Vertaamalla funktion arvoja
+  tässä pisteessä ja välin päätepisteissä saadaan
+  \[
+    f\!\left(\frac{1}{2}\right) = 42 - \frac{7}{48}
+    < f(0) = 42 < f(4) = 44 + \frac{64}{3}.
+  \]
+  Siis pienin arvo on \(42 - \frac{7}{48}\) kohdassa \(x = \frac{1}{2}\)
+  ja suurin arvo on \(44 + \frac{64}{3}\) kohdassa \(x = 4\).
+\end{solution}
+
 \begin{exercise}
   Olkoon \(a > 0\). Osoita, että
   \(a^{x+y} = a^x a^y\) kaikilla \(x, y \in \RR\).
