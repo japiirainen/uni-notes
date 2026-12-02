@@ -162,4 +162,15 @@
   \(a^{x+y} = a^x a^y\) kaikilla \(x, y \in \RR\).
 \end{exercise}
 
+\begin{solution}
+  Olkoon \(a > 0\). Olkoot \(x, y \in \RR\) mielivaltaisia.
+  Kaikilla \(t \in \RR\) pätee \(a^t = e^{t\ln a}\).
+  Eksponenttifunktion yhteenlaskusäännön \(e^{u+v} = e^u e^v\)
+  nojalla saadaan
+  \[
+    a^{x+y} = e^{(x+y)\ln a} = e^{x\ln a + y\ln a}
+    = e^{x\ln a} e^{y\ln a} = a^x a^y. \qedhere
+  \]
+\end{solution}
+
 \end{document}
