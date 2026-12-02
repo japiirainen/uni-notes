@@ -88,6 +88,32 @@
   \(f'(x) = 2\cos(x^2)x + x^2\).
 \end{exercise}
 
+\begin{solution}
+  Olkoon \(f\) tehtävän ehdon täyttävä funktio. Määritellään
+  \(g \colon \RR \to \RR\) asettamalla
+  \(g(t) = \sin(t^2) + \frac{1}{3}t^3\). Ketju- ja potenssisäännöillä
+  saadaan kaikilla \(t \in \RR\)
+  \[
+    g'(t) = 2\cos(t^2)t + t^2 = f'(t).
+  \]
+
+  Olkoon \(x \in \RR\), \(x \neq 0\). Koska \(f\) ja \(g\) ovat derivoituvia
+  koko reaalilukujen joukossa, ne ovat jatkuvia suljetulla välillä, jonka
+  päätepisteet ovat \(0\) ja \(x\), ja derivoituvia sen sisäosassa.
+  Koska niiden derivaatat ovat samat, korollaarin~5.3.14 nojalla
+  \(f - g\) on vakio tällä välillä. Siis
+  \[
+    f(x) - g(x) = f(0) - g(0).
+  \]
+  Yhtälö pätee myös, kun \(x = 0\). Merkitään \(C = f(0) - g(0)\).
+  Tällöin kaikilla \(x \in \RR\)
+  \[
+    f(x) = \sin(x^2) + \frac{1}{3}x^3 + C.
+  \]
+  Kääntäen jokainen tämänmuotoinen funktio on derivoituva ja sen
+  derivaatta on \(g'\), joten jokainen \(C \in \RR\) antaa ratkaisun.
+\end{solution}
+
 \begin{exercise}
   Osoita, että funktiolla
   \(f \colon \RR \to \RR\), \(f(x) = 2x^5 + 2x - 4\), on vain yksi nollakohta.
