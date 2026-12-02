@@ -1,0 +1,87 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+
+\theoremstyle{definition}
+
+\title{Analyysi II\\Harjoitus 6}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Analyysi II}{Harjoitus 6}
+
+\begin{exercise}
+  Osoita, että
+  \begin{enumerate}[label=(\alph*)]
+    \item \(e^x \geqslant 1 + x\) kaikilla \(x \geqslant 0\),
+    \item \(e^x \geqslant 1 + x + \frac{1}{2}x^2\) kaikilla \(x \geqslant 0\).
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  Kun \(x = 0\), kummassakin kohdassa pätee yhtäsuuruus. Olkoon siis \(x > 0\).
+  \begin{enumerate}[label=(\alph*)]
+    \item Olkoon \(f \colon \RR \to \RR\), \(f(t) = e^t\).
+      Eksponenttifunktiona \(f\) on jatkuva välillä \([0, x]\) ja
+      derivoituva välillä \((0, x)\).
+      Väliarvolauseen nojalla on siis olemassa \(\xi \in (0, x)\), jolle
+      \[
+        \frac{e^x - 1}{x} = \frac{f(x) - f(0)}{x} = f'(\xi) = e^{\xi}.
+      \]
+      Eksponenttifunktio on aidosti kasvava, joten \(\xi > 0\) antaa
+      \(e^{\xi} > e^0 = 1\). Siis \(e^x = 1 + xe^{\xi} \geq 1 + x\).
+
+    \item Olkoon nyt \(f \colon \RR \to \RR\),
+      \(f(t) = e^t - \frac{1}{2}t^2\). Eksponenttifunktion ja polynomin
+      erotuksena \(f\) on jatkuva välillä \([0, x]\) ja
+      derivoituva välillä \((0, x)\). Väliarvolauseen nojalla on siis
+      olemassa \(\xi \in (0, x)\), jolle
+      \[
+        \frac{e^x - \frac{1}{2}x^2 - 1}{x}
+        = \frac{f(x) - f(0)}{x} = f'(\xi) = e^{\xi} - \xi \geq 1,
+      \]
+      missä viimeinen epäyhtälö seuraa kohdasta~(a). Kertomalla
+      epäyhtälö puolittain positiivisella luvulla \(x\) ja siirtämällä
+      termit oikealle puolelle saadaan
+      \[
+        e^x \geqslant 1 + x + \frac{1}{2}x^2. \qedhere
+      \]
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}
+  Olkoot \(a \in \RR\), \(r > 0\) ja
+  \(f \colon (a - r, a + r) \to \RR\) derivoituva.
+  Oletetaan, että \(\lvert f'(x) \rvert \leq M\) kaikilla
+  \(x \in (a - r, a + r)\). Osoita, että
+  \(\lvert f(x) - f(a) \rvert \leq M\lvert x - a \rvert\) kaikilla
+  \(x \in (a - r, a + r)\).
+\end{exercise}
+
+\begin{exercise}
+  Määritä kaikki derivoituvat funktiot
+  \(f \colon \RR \to \RR\), joille pätee
+  \(f'(x) = 2\cos(x^2)x + x^2\).
+\end{exercise}
+
+\begin{exercise}
+  Osoita, että funktiolla
+  \(f \colon \RR \to \RR\), \(f(x) = 2x^5 + 2x - 4\), on vain yksi nollakohta.
+\end{exercise}
+
+\begin{exercise}
+  Olkoon \(f \colon [0, 4] \to \RR\),
+  \(f(x) = \frac{1}{3}x^3 + \frac{1}{4}x^2 - \frac{1}{2}x + 42\).
+  Määritä funktion \(f\) suurin ja pienin arvo.
+\end{exercise}
+
+\begin{exercise}
+  Olkoon \(a > 0\). Osoita, että
+  \(a^{x+y} = a^x a^y\) kaikilla \(x, y \in \RR\).
+\end{exercise}
+
+\end{document}
