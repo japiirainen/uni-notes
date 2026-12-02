@@ -88,6 +88,28 @@
   ovat määriteltäviä?
 \end{exercise}
 
+\begin{solution}
+  Vakiotermien tulkinnat ovat täsmälleen luonnolliset luvut
+  \(\NN=\{0,1,2,\ldots\}\). Vakiot \(c\) ja \(d\) tulkitaan luvuiksi
+  \(0\) ja \(1\), ja kahden luonnollisen luvun summa on luonnollinen luku.
+  Siis vakiotermin arvo on luonnollinen luku termirakenteen induktiolla.
+  Toisaalta määritellään \(t_0=c\) ja \(t_{k+1}=F(t_k,d)\). Tällöin
+  jokaisella \(k\in\NN\) vakiotermin \(t_k\) arvo on \(k\).
+
+  Olkoot \(p,q\in\NN\) ja \(q>0\). Määritellään termit \(u_1(x)=x\) ja
+  \(u_{k+1}(x)=F(u_k(x),x)\), jolloin \(u_q(x)\) tarkoittaa \(q\) kappaleen
+  \(x\):n summaa. Luvuille \(p/q\) ja \(-p/q\) saadaan vastaavasti
+  määrittelevät kaavat
+  \[
+    u_q(x)=t_p
+    \qquad \text{ja} \qquad
+    F(u_q(x),t_p)=c.
+  \]
+  Kaavat ilmaisevat yhtälöt \(qx=p\) ja \(qx+p=0\), joilla kummallakin on
+  yksikäsitteinen ratkaisu. Näin jokainen rationaaliluku on määriteltävissä
+  ilman parametreja.\qedhere
+\end{solution}
+
 \begin{exercise}
   Anna luonnollinen päättely lauseelle
   \[
