@@ -1,0 +1,203 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+\usepackage{tikz}
+
+\title{Johdatus logiikkaan II\\Harjoituksen 6 ratkaisut}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Johdatus logiikkaan II}{Harjoituksen 6 ratkaisut}
+
+\begin{exercise}
+  Olkoon \(L = \{F,G,c_0,c_1\}\), missä \(F\) on yksipaikkainen ja \(G\)
+  kaksipaikkainen funktiosymboli. Olkoon \(\mathcal M\) \(L\)-malli, jonka
+  universumi on \(\NN\), ja jossa \(F^{\mathcal M}(n) = 2n\),
+  \(G^{\mathcal M}(n,m) = n + m\), \(c_0^{\mathcal M} = 0\) ja
+  \(c_1^{\mathcal M} = 5\). Olkoon \(s\) tulkintafunktio, jolla
+  \(s(x_n) = n + 2\) kaikilla \(n\). Määritä seuraavat termien arvot:
+  \begin{enumerate}[label=(\alph*)]
+    \item \(F(x_1)^{\mathcal M}\langle s\rangle\)
+    \item \(F(G(c_1,x_2))^{\mathcal M}\langle s\rangle\)
+    \item \(G(x_2,F(c_1))^{\mathcal M}\langle s\rangle\)
+    \item \(G(F(x_0),F(c_0))^{\mathcal M}\langle s(1/x_0)\rangle\)
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  Lasketaan termien arvot sisimmästä funktiosta alkaen. Sijoitetaan
+  \(s(x_1)=3\), \(s(x_2)=4\) ja \(c_1^{\mathcal M}=5\).
+  \begin{enumerate}[label=(\alph*)]
+    \item \(F(x_1)^{\mathcal M}\langle s\rangle
+      = F^{\mathcal M}(3) = 2\cdot 3 = 6\).
+    \item \(F(G(c_1,x_2))^{\mathcal M}\langle s\rangle
+      = F^{\mathcal M}(G^{\mathcal M}(5,4)) = 2(5+4) = 18\).
+    \item \(G(x_2,F(c_1))^{\mathcal M}\langle s\rangle
+      = G^{\mathcal M}(4,F^{\mathcal M}(5)) = 4+2\cdot 5 = 14\).
+    \item Muutetulla tulkintafunktiolla \(s(1/x_0)\) muuttujan \(x_0\)
+      arvo on \(1\). Vakion \(c_0\) arvo on \(c_0^{\mathcal M}=0\).
+      \[
+        \begin{aligned}
+          G(F(x_0),F(c_0))^{\mathcal M}\langle s(1/x_0)\rangle
+          &= G^{\mathcal M}(F^{\mathcal M}(1),F^{\mathcal M}(0)) \\
+          &= 2\cdot 1 + 2\cdot 0 = 2.
+        \end{aligned}
+        \qedhere
+      \]
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}
+  Onko termi \(F(x,G(y,x))\) vapaa muuttujalle \(y\) kaavassa
+  \begin{enumerate}[label=(\alph*)]
+    \item \(R(x,y)\),
+    \item \(\exists y(P(x) \land R(x,y))\),
+    \item \(\exists x(P(x) \land R(x,y))\),
+    \item \(\exists z(P(x) \land R(z,y))\)?
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  Merkitään \(t=F(x,G(y,x))\) ja olkoon \(A\) kunkin kohdan kaava.
+  \begin{enumerate}[label=(\alph*)]
+    \item Kyllä. Kaavassa ei ole kvanttoreita, joten sijoitus
+      \(A(t/y)=R(x,F(x,G(y,x)))\) ei sido termin muuttujia.
+    \item Kyllä. Kvanttori \(\exists y\) sitoo muuttujan \(y\) esiintymän
+      kaavassa \(R(x,y)\). Kaavassa \(A\) ei siis ole vapaita \(y\):n
+      esiintymiä, joten \(A(t/y)=A\).
+    \item Ei. Jos \(t\) kirjoitettaisiin vapaan \(y\):n tilalle kaavassa
+      \(R(x,y)\), kvanttori \(\exists x\) sitoisi termin molemmat \(x\):n
+      esiintymät. Siksi \(A(t/y)\) on määrittelemätön.
+    \item Kyllä. Vapaa \(y\):n esiintymä on kvanttorin \(\exists z\)
+      vaikutusalassa, mutta termissä \(t\) esiintyvät vain muuttujat \(x\)
+      ja \(y\). Sijoitus ei siis sido termin muuttujia.\qedhere
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}
+  Olkoon \(L\) aakkosto, joka koostuu vakiosymboleista \(c\) ja \(d\) ja
+  kaksipaikkaisesta funktiosymbolista \(F\). Olkoon \(\mathcal M\) \(L\)-malli,
+  jonka universumi on \(\QQ\) ja jolla \(c^{\mathcal M} = 0\),
+  \(d^{\mathcal M} = 1\) ja \(F(a,b) = a + b\) kaikilla \(a\) ja \(b\).
+  Mitkä mallin alkiot ovat vakiotermien tulkintoja? Vakiotermi on termi, jossa
+  ei esiinny muuttujia, kuten esim. \(c\) ja \(F(c,c)\). Entä mitkä alkiot
+  ovat määriteltäviä?
+\end{exercise}
+
+\begin{exercise}
+  Anna luonnollinen päättely lauseelle
+  \[
+    \forall x\forall y(x = y \to F(F(x)) = F(F(y))).
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Päättele
+  \[
+    \exists x\forall y R(x,y) \to \exists z R(z,F(z)).
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Mitkä seuraavista verkoista ovat isomorfisia keskenään?
+  \begin{center}
+    \begin{tikzpicture}
+      \coordinate (a) at (0.85,1.9);
+      \coordinate (b) at (1.65,1.25);
+      \coordinate (c) at (1.65,0.4);
+      \coordinate (d) at (0.8,0.05);
+      \coordinate (e) at (0,0.55);
+      \coordinate (f) at (0,1.25);
+      \draw (a) -- (b) -- (c) -- (d) -- (e) -- (f) -- cycle;
+      \foreach \vertex in {a,b,c,d,e,f} \fill (\vertex) circle[radius=2pt];
+    \end{tikzpicture}\qquad
+    \begin{tikzpicture}
+      \coordinate (a) at (0,1.8);
+      \coordinate (b) at (1.3,1.8);
+      \coordinate (c) at (0.08,0.8);
+      \coordinate (d) at (1.15,1);
+      \coordinate (e) at (0,0);
+      \coordinate (f) at (1.15,0);
+      \draw (a) -- (b) -- (c) -- (f) -- (e) -- (d) -- cycle;
+      \foreach \vertex in {a,b,c,d,e,f} \fill (\vertex) circle[radius=2pt];
+    \end{tikzpicture}\qquad
+    \begin{tikzpicture}
+      \coordinate (a) at (0.85,1.85);
+      \coordinate (b) at (1.7,1.35);
+      \coordinate (c) at (1.7,0.5);
+      \coordinate (d) at (0.85,0);
+      \coordinate (e) at (0,0.5);
+      \coordinate (f) at (0,1.35);
+      \draw (a) -- (b) -- (c) -- (d) -- (e) -- (f) -- cycle;
+      \draw (a) -- (c) (a) -- (d) (a) -- (e);
+      \foreach \vertex in {a,b,c,d,e,f} \fill (\vertex) circle[radius=2pt];
+    \end{tikzpicture}\qquad
+    \begin{tikzpicture}
+      \coordinate (a) at (0.95,1.65);
+      \coordinate (b) at (1.8,0.95);
+      \coordinate (c) at (1.08,0);
+      \coordinate (d) at (0.08,0.3);
+      \coordinate (e) at (0,1.2);
+      \coordinate (f) at (0.72,0.72);
+      \draw (a) -- (b) -- (c) -- (d) -- (e) -- cycle;
+      \draw (f) -- (a) (f) -- (b) (f) -- (c) (f) -- (d) (f) -- (e);
+      \foreach \vertex in {a,b,c,d,e,f} \fill (\vertex) circle[radius=2pt];
+    \end{tikzpicture}
+  \end{center}
+\end{exercise}
+
+\begin{exercise}
+  Olkoon \(L = \{P_0,c_0\}\), missä \(P_0\) on yksipaikkainen
+  predikaattisymboli ja \(c_0\) on vakiosymboli. Olkoot
+  \[
+    \mathcal M_1 = (\ZZ, P_0^{\mathcal M_1}, c_0^{\mathcal M_1}),
+  \]
+  missä
+  \[
+    P_0^{\mathcal M_1} = \NN \quad \text{ja} \quad c_0^{\mathcal M_1} = -3
+  \]
+  ja
+  \[
+    \mathcal M_2 = (\NN, P_0^{\mathcal M_2}, c_0^{\mathcal M_2}),
+  \]
+  missä
+  \[
+    P_0^{\mathcal M_2} = \{2k : k \in \NN\}
+    \quad \text{ja} \quad c_0^{\mathcal M_2} = 1.
+  \]
+  Ovatko \(\mathcal M_1\) ja \(\mathcal M_2\) isomorfiset? Perustele tarkasti.
+\end{exercise}
+
+\begin{samepage}
+  \begin{exercise}
+    Olkoon \(L = \{P,R\}\) ja olkoot \(\mathcal M\) ja \(\mathcal M'\) kaksi
+    \(L\)-mallia, joilla
+    \[
+      \dom(\mathcal M) = \dom(\mathcal M') = \{1,2,3,4,5\}
+    \]
+    sekä
+    \[
+      P^{\mathcal M} = \{2,5\}, \quad R^{\mathcal M} = \{(3,1),(3,5),(5,2)\}
+    \]
+    ja
+    \[
+      P^{\mathcal M'} = \{4,5\}, \quad R^{\mathcal M'} = \{(3,2),(4,3),(4,5)\}.
+    \]
+    Ovatko \(\mathcal M\) ja \(\mathcal M'\) isomorfiset? Perustele.
+  \end{exercise}
+\end{samepage}
+
+\medskip
+\noindent\textit{Seuraavasta haastetehtävästä ei saa harjoituspisteitä.
+Se on tarkoitettu syventämään määriteltävyyden ymmärtämistä.}
+
+\medskip
+\noindent\textbf{Haastetehtävä.} Osoita, että 2 ei ole määriteltävä mallissa
+\((\ZZ,<)\). (Vihje: Jos \(f\) on isomorfismi mallilta itselleen, mitä se
+tekee mallin määriteltäville joukoille?)
+
+\end{document}
