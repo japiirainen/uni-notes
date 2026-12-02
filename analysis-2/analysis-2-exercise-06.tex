@@ -62,6 +62,26 @@
   \(x \in (a - r, a + r)\).
 \end{exercise}
 
+\begin{solution}
+  Olkoon \(x \in (a - r, a + r)\). Jos \(x = a\), epäyhtälön molemmat
+  puolet ovat nollia. Oletetaan siis, että \(x \neq a\).
+
+  Tarkastellaan suljettua väliä, jonka päätepisteet ovat \(a\) ja \(x\).
+  Väli sisältyy funktion \(f\) määrittelyjoukkoon. Koska \(f\) on
+  derivoituva määrittelyjoukossaan, se on jatkuva koko tällä välillä ja
+  derivoituva sen sisäosassa. Väliarvolauseen nojalla välillä on
+  sisäpiste \(\xi\), jolle
+  \[
+    f(x) - f(a) = f'(\xi)(x - a).
+  \]
+  Ottamalla itseisarvot ja käyttämällä oletusta \(\abs{f'(\xi)} \leq M\)
+  saadaan
+  \[
+    \abs{f(x) - f(a)} = \abs{f'(\xi)}\,\abs{x - a}
+    \leq M\abs{x - a}. \qedhere
+  \]
+\end{solution}
+
 \begin{exercise}
   Määritä kaikki derivoituvat funktiot
   \(f \colon \RR \to \RR\), joille pätee
