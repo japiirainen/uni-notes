@@ -206,23 +206,25 @@
 \begin{solution}
   \leavevmode\par
   \begin{enumerate}[label=(\alph*), leftmargin=*]
-    \item Olkoon \(A_j\) matriisi, joka saadaan kertomalla \(A\):n
-      \(j\) ensimmäistä saraketta luvulla \(k\). Osoitetaan
-      induktiolla, että \(\det A_j=k^j\det A\) kaikilla
-      \(1\le j\le n\).
-
-      Kun \(j=1\), sarakelineaarisuuden (Lause 5.5.1) nojalla
-      \(\det A_1=k\det A\).
-
-      Oletetaan, että \(\det A_j=k^j\det A\) jollakin
-      \(1\le j<n\). Matriisi \(A_{j+1}\) saadaan kertomalla
-      \(A_j\):n \((j+1)\):s sarake luvulla \(k\). Sarakelineaarisuuden
-      ja induktio-oletuksen nojalla
+    \item Kirjoitetaan \(A=[a_{ji}]\), jolloin \(kA=[ka_{ji}]\).
+      Määritelmän 5.4.1 mukaan
       \[
-        \det A_{j+1}=k\det A_j=k(k^j\det A)=k^{j+1}\det A.
+        \begin{aligned}
+          \det(kA)
+          &= \sum_{\sigma\in\operatorname{Sym}(n)}
+          \operatorname{sign}(\sigma)
+          (ka_{\sigma(1)1})(ka_{\sigma(2)2})\cdots(ka_{\sigma(n)n}) \\
+          &= \sum_{\sigma\in\operatorname{Sym}(n)}
+          \operatorname{sign}(\sigma)k^n
+          a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n} \\
+          &= k^n \sum_{\sigma\in\operatorname{Sym}(n)}
+          \operatorname{sign}(\sigma)
+          a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n} \\
+          &= k^n\det A.
+        \end{aligned}
       \]
-      Induktioperiaatteen nojalla väite pätee myös, kun \(j=n\).
-      Koska \(A_n=kA\), saadaan \(\det(kA)=k^n\det A\).
+      Jokaisessa summan termissä on \(n\) matriisin \(kA\) alkiota,
+      joten yhteinen tekijä \(k^n\) voidaan ottaa summan eteen.
 
     \item Koska \(\det A=4\ne 0\), matriisi \(A\) on kääntyvä.
       Kohdan (a) ja determinantin tulokaavan (Lause 5.6.1) nojalla
