@@ -1,0 +1,99 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+
+\usepackage{tikz}
+
+\title{Analyysi II\\Ryhmätyö 5 ratkaisut}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Analyysi II}{Ryhmätyö 5 ratkaisut}
+
+\begin{exercise}
+  Tarkastellaan integraaliyhtälöä
+  \[
+    \varphi(x) = g(x) + \lambda \int_a^b K(x,y)\varphi(y)\,dy,
+    \qquad x \in I,
+  \]
+  missä \(\lambda\) on vakio, \(g\) on jatkuva välillä \(I = [a,b]\)
+  ja \(K\) on jatkuva neliössä \(S = I \times I\).
+  Määrittele kuvaus \(\psi = T\varphi\) asettamalla
+  \[
+    \psi(x) = g(x) + \lambda \int_a^b K(x,y)\varphi(y)\,dy.
+  \]
+  Osoita kiintopistelauseen avulla, että integraaliyhtälöllä on täsmälleen
+  yksi jatkuva ratkaisu, kun \(\abs{\lambda}\) on riittävän pieni.
+\end{exercise}
+
+\begin{solution}
+  Varustetaan jatkuvien reaalifunktioiden avaruus \(C(I)\)
+  supremumnormilla
+  \[
+    \maxnorm{\varphi} = \sup_{x \in I} \abs{\varphi(x)}.
+  \]
+  Avaruus \(C(I)\) on tässä normissa täydellinen.
+
+  Olkoon \(\varphi \in C(I)\). Koska \(K\) on jatkuva kompaktissa
+  joukossa \(S\), se on tasaisesti jatkuva. Kun \(x' \to x\) välillä
+  \(I\), niin \(K(x',y) \to K(x,y)\) tasaisesti muuttujan \(y \in I\)
+  suhteen. Koska \(\varphi\) on rajoitettu, myös integrandi
+  \(K(x',y)\varphi(y)\) suppenee tasaisesti kohti funktiota
+  \(K(x,y)\varphi(y)\). Näin ollen integraali on jatkuva \(x\):n
+  funktiona. Koska myös \(g\) on jatkuva, \(T\varphi \in C(I)\).
+
+  Merkitään \(M_K = \max_{(x,y) \in S} \abs{K(x,y)}\).
+  Olkoot \(\varphi_1,\varphi_2 \in C(I)\). Kaikilla \(x \in I\) pätee
+  \[
+    \begin{aligned}
+      \abs{(T\varphi_1)(x) - (T\varphi_2)(x)}
+      &= \abs*{\lambda \int_a^b K(x,y)
+      \bigl(\varphi_1(y) - \varphi_2(y)\bigr)\,dy} \\
+      &\leq \abs{\lambda} M_K \int_a^b
+      \abs{\varphi_1(y) - \varphi_2(y)}\,dy \\
+      &\leq \abs{\lambda} M_K (b-a)
+      \maxnorm{\varphi_1 - \varphi_2}.
+    \end{aligned}
+  \]
+  Ottamalla supremum muuttujan \(x \in I\) suhteen saadaan
+  \[
+    \maxnorm{T\varphi_1 - T\varphi_2}
+    \leq k \maxnorm{\varphi_1 - \varphi_2},
+    \qquad k = \abs{\lambda} M_K (b-a).
+  \]
+  Kun \(\abs{\lambda}\) on riittävän pieni, \(k < 1\) ja \(T\) on
+  kontraktio. Kiintopistelauseen nojalla \(T\):llä on täsmälleen yksi
+  kiintopiste avaruudessa \(C(I)\). Koska kiintopisteyhtälö
+  \(T\varphi = \varphi\) on juuri annettu integraaliyhtälö, sillä
+  on täsmälleen yksi jatkuva ratkaisu.
+\end{solution}
+
+\begin{exercise}
+  Tarkastellaan differentiaaliyhtälöä ja alkuehtoa
+  \[
+    \frac{dy}{dx} = x^2 + y^2, \qquad \varphi(0) = 1.
+  \]
+  Muunna differentiaaliyhtälö integraaliyhtälöksi ja määritä peräkkäisten
+  approksimaatioiden avulla ratkaisun \(y = \varphi(x)\) Taylorin
+  kehitelmän kuusi ensimmäistä termiä pisteessä \(x = 0\).
+\end{exercise}
+
+\begin{exercise}
+  Tarkastellaan lineaarista differentiaaliyhtälöä
+  \[
+    \frac{dy}{dx} = A(x)y + B(x),
+  \]
+  missä \(A\) ja \(B\) ovat rajoitettuja ja integroituvia välillä
+  \(I = [a,b]\).
+
+  Osoita kiintopistelauseen avulla, että alkuarvotehtävällä \(y(x_0) = y_0\),
+  missä \(x_0 \in I\) ja \(y_0 \in \RR\), on ratkaisu välillä \(I\)
+  integraaliyhtälön mielessä. Voit olettaa, että \(\sup_{x \in I} A(x)\)
+  on riittävän pieni.
+\end{exercise}
+
+\end{document}

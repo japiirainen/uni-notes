@@ -1,0 +1,67 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+
+\title{Analyysi II\\Tutkijapolku 6}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Analyysi II}{Tutkijapolku 6}
+
+\begin{exercise}
+  Osoita:
+
+  Oletetaan, että \(f \colon D \to \RR^1\) on jatkuva ja että
+  \(\varphi\) on määritelty ja jatkuva välillä
+  \[
+    I = \{x : x_0 - h < x < x_0 + h\}.
+  \]
+  Oletetaan lisäksi, että \(\varphi\) saa arvoja joukossa \(\RR^1\),
+  että \((x_0,y_0) \in D\) ja \(\varphi(x_0) = y_0\) sekä että
+  \((x,\varphi(x)) \in D\) kaikilla \(x \in I\).
+
+  Välttämätön ja riittävä ehto sille, että \(\varphi\) on differentiaaliyhtälön
+  \[
+    \frac{d\varphi}{dx} = f[x,\varphi(x)]
+  \]
+  ratkaisu välillä \(I\), on, että \(\varphi\) toteuttaa integraaliyhtälön
+  \[
+    \varphi(x) = y_0 + \int_{x_0}^{x} f[t,\varphi(t)]\,dt
+    \qquad \text{kaikilla } x \in I.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Osoita:
+
+  Oletetaan, että \(f \colon R \to \RR^1\) on jatkuva, missä \(R\)
+  on suorakulmio
+  \[
+    R = \{(x,y) : \abs{x-x_0} < h,\ \abs{y-y_0} \leq k\}.
+  \]
+  Oletetaan, että \(\abs{f(x,y)} \leq M_0\) kaikilla \((x,y) \in R\)
+  ja että \(f\) toteuttaa muuttujan \(y\) suhteen Lipschitz-ehdon
+  \[
+    \abs{f(x,y_1) - f(x,y_2)} \leq M_1 \abs{y_1-y_2}
+  \]
+  aina, kun \((x,y_1)\) ja \((x,y_2)\) kuuluvat joukkoon \(R\).
+
+  Jos \(M_0h \leq k\) ja \(M_1h < 1\), niin välillä
+  \[
+    I = \{x : x_0 - h < x < x_0 + h\}
+  \]
+  on olemassa täsmälleen yksi jatkuvasti derivoituva funktio
+  \(\varphi\), jolle pätee
+  \[
+    \varphi(x_0) = y_0, \qquad
+    \abs{\varphi(x)-y_0} \leq k
+    \qquad \text{ja} \qquad
+    \frac{d\varphi}{dx} = f[x,\varphi(x)].
+  \]
+\end{exercise}
+
+\end{document}
