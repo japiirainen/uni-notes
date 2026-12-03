@@ -258,50 +258,48 @@
   naapureiksi ja säilyttää siten solmujen asteet. Verkossa \(G_3\) on kaksi
   asteen \(2\) solmua, kun taas verkossa \(G_4\) niitä ei ole.\qedhere
 \end{solution}
-\end{samepage}
 
 \begin{exercise}
-Olkoon \(L = \{P_0,c_0\}\), missä \(P_0\) on yksipaikkainen
-predikaattisymboli ja \(c_0\) on vakiosymboli. Olkoot
-\[
-  \mathcal M_1 = (\ZZ, P_0^{\mathcal M_1}, c_0^{\mathcal M_1}),
-\]
-missä
-\[
-  P_0^{\mathcal M_1} = \NN \quad \text{ja} \quad c_0^{\mathcal M_1} = -3
-\]
-ja
-\[
-  \mathcal M_2 = (\NN, P_0^{\mathcal M_2}, c_0^{\mathcal M_2}),
-\]
-missä
-\[
-  P_0^{\mathcal M_2} = \{2k : k \in \NN\}
-  \quad \text{ja} \quad c_0^{\mathcal M_2} = 1.
-\]
-Ovatko \(\mathcal M_1\) ja \(\mathcal M_2\) isomorfiset? Perustele tarkasti.
+  Olkoon \(L = \{P_0,c_0\}\), missä \(P_0\) on yksipaikkainen
+  predikaattisymboli ja \(c_0\) on vakiosymboli. Olkoot
+  \[
+    \mathcal M_1 = (\ZZ, P_0^{\mathcal M_1}, c_0^{\mathcal M_1}),
+  \]
+  missä
+  \[
+    P_0^{\mathcal M_1} = \NN \quad \text{ja} \quad c_0^{\mathcal M_1} = -3
+  \]
+  ja
+  \[
+    \mathcal M_2 = (\NN, P_0^{\mathcal M_2}, c_0^{\mathcal M_2}),
+  \]
+  missä
+  \[
+    P_0^{\mathcal M_2} = \{2k : k \in \NN\}
+    \quad \text{ja} \quad c_0^{\mathcal M_2} = 1.
+  \]
+  Ovatko \(\mathcal M_1\) ja \(\mathcal M_2\) isomorfiset? Perustele tarkasti.
 \end{exercise}
 
 \begin{solution}
-Määritellään \(g\colon\ZZ\to\NN\) asettamalla
-\[
-  g(x)=
-  \begin{cases}
-    2x, & x\ge 0, \\
-    -2x-1, & x<0.
-  \end{cases}
-\]
-Kaikilla \(k\in\NN\) pätee \(g(k)=2k\) ja \(g(-k-1)=2k+1\), joten
-\(g\) on bijektio.
+  Määritellään \(g\colon\ZZ\to\NN\) asettamalla
+  \[
+    g(x)=
+    \begin{cases}
+      2x, & x\ge 0, \\
+      -2x-1, & x<0.
+    \end{cases}
+  \]
+  Kaikilla \(k\in\NN\) pätee \(g(k)=2k\) ja \(g(-k-1)=2k+1\), joten
+  \(g\) on bijektio.
 
-Olkoon \(\sigma\) joukon \(\NN\) permutaatio, joka vaihtaa luvut \(1\)
-ja \(5\) keskenään ja kiinnittää muut luvut. Bijektio \(f=\sigma\circ g\)
-kuvaa \(\NN\):n parillisten lukujen joukoksi, joten se säilyttää
-predikaatin \(P_0\). Lisäksi \(f(-3)=\sigma(5)=1\), joten \(f\)
-säilyttää myös vakion \(c_0\). Siis \(f\) on isomorfismi.\qedhere
+  Olkoon \(\sigma\) joukon \(\NN\) permutaatio, joka vaihtaa luvut \(1\)
+  ja \(5\) keskenään ja kiinnittää muut luvut. Bijektio \(f=\sigma\circ g\)
+  kuvaa \(\NN\):n parillisten lukujen joukoksi, joten se säilyttää
+  predikaatin \(P_0\). Lisäksi \(f(-3)=\sigma(5)=1\), joten \(f\)
+  säilyttää myös vakion \(c_0\). Siis \(f\) on isomorfismi.\qedhere
 \end{solution}
 
-\begin{samepage}
 \begin{exercise}
   Olkoon \(L = \{P,R\}\) ja olkoot \(\mathcal M\) ja \(\mathcal M'\) kaksi
   \(L\)-mallia, joilla
