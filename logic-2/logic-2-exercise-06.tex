@@ -117,12 +117,73 @@
   \]
 \end{exercise}
 
+\begin{solution}
+  Merkitään \(A(u,v)=(u=v\to F(u)=F(v))\). Käytetään yksipaikkaista
+  funktiosymbolia \(F\) koskevaa identiteettiaksioomaa 5,
+  \(\forall u\forall v\,A(u,v)\).
+  \[
+    \dfrac{
+      \dfrac{
+        \dfrac{
+          \dfrac{
+            \dfrac{
+              \dfrac{\forall u\forall v\,A(u,v)}
+              {\forall v\,A(F(x),v)}\;\forall E
+            }{A(F(x),F(y))}\;\forall E
+            \quad
+            \dfrac{
+              \dfrac{
+                \dfrac{\forall u\forall v\,A(u,v)}
+                {\forall v\,A(x,v)}\;\forall E
+              }{A(x,y)}\;\forall E
+              \quad [x=y]^1
+            }{F(x)=F(y)}\;\to E
+          }{F(F(x))=F(F(y))}\;\to E
+        }{x=y\to F(F(x))=F(F(y))}\;\to T,\,1
+      }{\forall y(x=y\to F(F(x))=F(F(y)))}\;\forall T
+    }{\forall x\forall y(x=y\to F(F(x))=F(F(y)))}\;\forall T
+  \]
+  \begin{itemize}
+    \item Vasemman haaran \(\forall E\) -askelten sijoitukset ovat
+      \(F(x)/u\) ja \(F(y)/v\) ja oikean haaran \(x/u\) ja \(y/v\).
+      Ensimmäisessä askeleessa jäljellä oleva \(\forall v\) ei sido
+      sijoitettua muuttujaa \(x\). Toisen askeleen sijoitus tehdään
+      kvanttorittomaan kaavaan.
+    \item Kummassakin \(\forall T\) -askeleessa avoimena on vain suljettu
+      identiteettiaksiooma, sillä oletus \(1\) on jo hylätty.\qedhere
+  \end{itemize}
+\end{solution}
+
 \begin{exercise}
   Päättele
   \[
     \exists x\forall y R(x,y) \to \exists z R(z,F(z)).
   \]
 \end{exercise}
+
+\begin{solution}
+  \[
+    \dfrac{
+      \dfrac{
+        [\exists x\forall y R(x,y)]^2
+        \qquad
+        \dfrac{
+          \dfrac{[\forall y R(x,y)]^1}{R(x,F(x))}\;\forall E
+        }{\exists z R(z,F(z))}\;\exists T
+      }{\exists z R(z,F(z))}\;\exists E,\,1
+    }{\exists x\forall y R(x,y)\to\exists z R(z,F(z))}\;\to T,\,2
+  \]
+  \begin{itemize}
+    \item Säännössä \(\forall E\) käytetään sijoitusta \(F(x)/y\).
+      Termi \(F(x)\) on vapaa muuttujalle \(y\) kaavassa \(R(x,y)\).
+    \item Säännön \(\exists T\) premissi \(R(x,F(x))\) saadaan kaavasta
+      \(R(z,F(z))\) sijoituksella \(x/z\). Muuttuja \(x\) on vapaa
+      muuttujalle \(z\) tässä kaavassa.
+    \item Säännössä \(\exists E\) muuttuja \(x\) ei esiinny vapaana
+      johtopäätöksessä \(\exists z R(z,F(z))\), ja oletuksessa \(2\) se on
+      sidottu. Sääntö hylkää oletuksen \(1\).\qedhere
+  \end{itemize}
+\end{solution}
 
 \begin{exercise}
   Mitkä seuraavista verkoista ovat isomorfisia keskenään?
