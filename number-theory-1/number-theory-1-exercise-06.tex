@@ -1,0 +1,61 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{amsart}
+
+\newcommand{\notelanguage}{finnish}
+\input{../preamble.tex}
+
+\title{Lukuteoria I\\Harjoitus 6}
+\author{}
+\date{}
+
+\begin{document}
+
+\exerciseheading{Lukuteoria I}{Harjoitus 6}
+
+\begin{exercise}
+  Käytetään RSA:ta julkisella avaimella \((n, e) = (551, 37)\).
+  Salaa viesti 40.
+\end{exercise}
+
+\begin{exercise}
+  Sirun julkinen avain on \((n, e) = (851, 101)\).
+  Selvitä Sirun avauseksponentti \(d\).
+\end{exercise}
+
+\begin{exercise}
+  Sieppaat edellisen tehtävän Sirulle lähetetyn viestin 30. Pura salaus.
+\end{exercise}
+
+\begin{exercise}
+  Jaa tekijöihin luku 537253.
+
+  (Vinkki: Luentomonisteen lause 82 saattaisi antaa työkalun, jos luvun
+  tekijät sattuvat olemaan lähellä toisiaan.)
+\end{exercise}
+
+\begin{exercise}
+  \leavevmode\par
+  \begin{enumerate}[label=(\alph*), topsep=0.35em]
+    \item Olkoot \(p\) ja \(q\) erisuuria alkulukuja ja \(n = pq\).
+      Todista Fermat'n pienen lauseen ja kiinalaisen jäännöslauseen avulla,
+      että
+      \[
+        a^{\varphi(n)+1} \equiv a \pmod{n}
+      \]
+      kaikilla kokonaisluvuilla \(a\). (Huomaa, että jos \(\syt(a, n) = 1\),
+        tämä on suora seuraus Eulerin lauseesta. Nyt on käsiteltävä siis myös
+      tapaus, jossa \(\syt(a, n) \ne 1\).)
+    \item Anna esimerkki luvusta \(n\), jolla ei päde
+      \(a^{\varphi(n)+1} \equiv a \pmod{n}\) kaikilla kokonaisluvuilla \(a\).
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+  Samppa ja Halti käyttävät Diffie-Hellmannin avaimenvaihtoa
+  primitiivijuurella 2 modulo 19. Sampan eksponentti on \(s\) ja Haltin
+  eksponentti \(h\). Samppa julkaisee avaimenvaihtoa varten luvun 15 ja
+  Halti luvun 3. Määritä Sampan ja Haltin salaiset eksponentit sekä
+  yhteinen avain.
+\end{exercise}
+
+\end{document}
