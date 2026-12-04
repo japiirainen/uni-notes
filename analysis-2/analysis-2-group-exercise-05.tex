@@ -31,23 +31,24 @@
 \end{exercise}
 
 \begin{solution}
-  Varustetaan jatkuvien reaalifunktioiden avaruus \(C(I)\)
-  supremumnormilla
+  Välin \(I\) jatkuvien reaalifunktioiden avaruus \(C(I)\) on täydellinen
+  sup-normin \(\maxnorm{\varphi} = \sup_{x \in I} \abs{\varphi(x)}\)
+  suhteen.
+
+  Kiinnitetään \(\varphi \in C(I)\) ja merkitään
+  \(H(x,y) = K(x,y)\varphi(y)\) sekä \(F(x) = \int_a^b H(x,y)\,dy\).
+  Kaikilla \(x,x' \in I\) pätee
   \[
-    \maxnorm{\varphi} = \sup_{x \in I} \abs{\varphi(x)}.
+    \abs{F(x') - F(x)}
+    \leq \int_a^b \abs{H(x',y) - H(x,y)}\,dy
+    \leq (b-a)\sup_{y \in I} \abs{H(x',y) - H(x,y)}.
   \]
-  Avaruus \(C(I)\) on tässä normissa täydellinen.
+  Koska \(H\) on jatkuva kompaktissa joukossa \(S\), se on tasaisesti
+  jatkuva. Supremum lähestyy siis nollaa, kun \(x' \to x\) välillä \(I\).
+  Siten \(F\) on jatkuva, joten \(T\varphi = g + \lambda F \in C(I)\).
 
-  Olkoon \(\varphi \in C(I)\). Koska \(K\) on jatkuva kompaktissa
-  joukossa \(S\), se on tasaisesti jatkuva. Kun \(x' \to x\) välillä
-  \(I\), niin \(K(x',y) \to K(x,y)\) tasaisesti muuttujan \(y \in I\)
-  suhteen. Koska \(\varphi\) on rajoitettu, myös integrandi
-  \(K(x',y)\varphi(y)\) suppenee tasaisesti kohti funktiota
-  \(K(x,y)\varphi(y)\). Näin ollen integraali on jatkuva \(x\):n
-  funktiona. Koska myös \(g\) on jatkuva, \(T\varphi \in C(I)\).
-
-  Merkitään \(M_K = \max_{(x,y) \in S} \abs{K(x,y)}\).
-  Olkoot \(\varphi_1,\varphi_2 \in C(I)\). Kaikilla \(x \in I\) pätee
+  Asetetaan \(M_K = \max_{(x,y) \in S} \abs{K(x,y)}\). Olkoot
+  \(\varphi_1,\varphi_2 \in C(I)\). Tällöin jokaisella \(x \in I\)
   \[
     \begin{aligned}
       \abs{(T\varphi_1)(x) - (T\varphi_2)(x)}
@@ -62,14 +63,16 @@
   Ottamalla supremum muuttujan \(x \in I\) suhteen saadaan
   \[
     \maxnorm{T\varphi_1 - T\varphi_2}
-    \leq k \maxnorm{\varphi_1 - \varphi_2},
-    \qquad k = \abs{\lambda} M_K (b-a).
+    \leq q \maxnorm{\varphi_1 - \varphi_2},
+    \qquad q = \abs{\lambda} M_K (b-a).
   \]
-  Kun \(\abs{\lambda}\) on riittävän pieni, \(k < 1\) ja \(T\) on
-  kontraktio. Kiintopistelauseen nojalla \(T\):llä on täsmälleen yksi
-  kiintopiste avaruudessa \(C(I)\). Koska kiintopisteyhtälö
-  \(T\varphi = \varphi\) on juuri annettu integraaliyhtälö, sillä
-  on täsmälleen yksi jatkuva ratkaisu.
+
+  Kun \(\abs{\lambda}\) on riittävän pieni, \(q < 1\). Tällöin
+  \(T \colon C(I) \to C(I)\) on kontraktio millä tahansa vakiolla
+  \(k \in (q,1)\). Kiintopistelauseen nojalla \(T\):llä on siis
+  täsmälleen yksi kiintopiste avaruudessa \(C(I)\). Yhtälö
+  \(T\varphi = \varphi\) on yhtäpitävä annetun integraaliyhtälön
+  kanssa, joten integraaliyhtälöllä on täsmälleen yksi jatkuva ratkaisu.
 \end{solution}
 
 \begin{exercise}
