@@ -26,7 +26,7 @@
 
   Välttämätön ja riittävä ehto sille, että \(\varphi\) on differentiaaliyhtälön
   \[
-    \frac{d\varphi}{dx} = f[x,\varphi(x)]
+    \varphi'(x) = f[x,\varphi(x)]
   \]
   ratkaisu välillä \(I\), on, että \(\varphi\) toteuttaa integraaliyhtälön
   \[
@@ -34,6 +34,39 @@
     \qquad \text{kaikilla } x \in I.
   \]
 \end{exercise}
+
+\begin{solution}
+  Oletetaan ensin, että \(\varphi\) on differentiaaliyhtälön
+  \(\varphi'(x) = f[x,\varphi(x)]\) ratkaisu välillä \(I\).
+  Kuvaus \(t \mapsto f[t,\varphi(t)]\) on jatkuva, joten myös
+  \(\varphi'\) on jatkuva. Integroidaan yhtälön molemmat puolet
+  \(x_0\):sta \(x\):ään. Analyysin peruslauseen nojalla kaikilla \(x \in I\)
+  pätee
+  \[
+    \int_{x_0}^{x} f[t,\varphi(t)]\,dt
+    = \int_{x_0}^{x} \varphi'(t)\,dt
+    = \varphi(x) - \varphi(x_0)
+    = \varphi(x) - y_0.
+  \]
+  Lisätään \(y_0\) yhtälön molemmille puolille, jolloin saadaan
+  integraaliyhtälö.
+
+  Oletetaan seuraavaksi, että \(\varphi\) toteuttaa integraaliyhtälön
+  \[
+    \varphi(x) = y_0 + \int_{x_0}^{x} f[t,\varphi(t)]\,dt
+    \qquad \text{kaikilla } x \in I.
+  \]
+  Merkitään \(g(t) = f[t,\varphi(t)]\). Funktio \(g\) on jatkuva välillä
+  \(I\), koska \(f\) ja \(\varphi\) ovat jatkuvia. Analyysin peruslauseen
+  nojalla funktio \(G(x) = \int_{x_0}^{x} g(t)\,dt\) on derivoituva
+  välillä \(I\) ja \(G'(x) = g(x)\). Integraaliyhtälön mukaan
+  \(\varphi(x) = y_0 + G(x)\), joten myös \(\varphi\) on derivoituva
+  välillä \(I\) ja
+  \[
+    \varphi'(x) = G'(x) = g(x) = f[x,\varphi(x)]
+    \qquad \text{kaikilla } x \in I.
+  \]
+\end{solution}
 
 \begin{exercise}
   Osoita:
@@ -60,7 +93,7 @@
     \varphi(x_0) = y_0, \qquad
     \abs{\varphi(x)-y_0} \leq k
     \qquad \text{ja} \qquad
-    \frac{d\varphi}{dx} = f[x,\varphi(x)].
+    \varphi'(x) = f[x,\varphi(x)].
   \]
 \end{exercise}
 
