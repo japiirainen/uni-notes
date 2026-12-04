@@ -73,6 +73,29 @@
   Sieppaat edellisen tehtävän Sirulle lähetetyn viestin 30. Pura salaus.
 \end{exercise}
 
+\begin{solution}
+  Edellisessä tehtävässä saatiin avauseksponentiksi \(d = 149\), joten
+  avausfunktio on \(\psi(x) = x^{149}\bmod 851\). Koska
+  \(149 = 128 + 16 + 4 + 1\), lasketaan tarvittavat potenssit toistuvalla
+  neliöinnillä modulo \(851\).
+  \begin{align*}
+    30^2     &= 900 \equiv 49 \pmod{851}, \\
+    30^4     &\equiv 49^2 \equiv 699 \equiv -152 \pmod{851}, \\
+    30^8     &\equiv (-152)^2 \equiv 127 \pmod{851}, \\
+    30^{16}  &\equiv 127^2 \equiv 811 \equiv -40 \pmod{851}, \\
+    30^{32}  &\equiv (-40)^2 \equiv 749 \equiv -102 \pmod{851}, \\
+    30^{64}  &\equiv (-102)^2 \equiv 192 \pmod{851}, \\
+    30^{128} &\equiv 192^2 \equiv 271 \pmod{851}.
+  \end{align*}
+  Kerrotaan tarvittavat jakojäännökset.
+  \begin{align*}
+    30^{149} &= 30^{128}\cdot 30^{16}\cdot 30^4\cdot 30 \\
+    &\equiv 271\cdot 811\cdot 699\cdot 30
+    \equiv 271\cdot 123\cdot 30 \equiv 65 \pmod{851}.
+  \end{align*}
+  Alkuperäinen viesti on siis \(65\).
+\end{solution}
+
 \begin{exercise}
   Jaa tekijöihin luku 537253.
 
