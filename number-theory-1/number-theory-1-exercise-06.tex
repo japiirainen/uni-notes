@@ -43,6 +43,32 @@
   Selvitä Sirun avauseksponentti \(d\).
 \end{exercise}
 
+\begin{solution}
+  Avauseksponentti \(d\) toteuttaa kongruenssin
+  \(101d \equiv 1 \pmod{\varphi(851)}\).
+  Etsitään luvulle \(851\) esitys neliöiden erotuksena \(r^2 - s^2\).
+  Koska \(29^2 < 851 < 30^2\), pienin mahdollinen positiivinen
+  kokonaisluku \(r\) on \(30\). Nyt \(30^2 - 851 = 49 = 7^2\), joten
+  \[
+    851 = 30^2 - 7^2 = (30 - 7)(30 + 7) = 23\cdot 37.
+  \]
+  Koska \(23\) ja \(37\) ovat alkulukuja, saadaan
+  \(\varphi(851) = (23 - 1)(37 - 1) = 792\).
+
+  Ratkaistaan kongruenssi \(101d \equiv 1 \pmod{792}\) laajennetulla
+  Eukleideen algoritmilla. Jakojäännökset saadaan yhtälöistä
+  \begin{align*}
+    792 &= 7\cdot 101 + 85, & 101 &= 85 + 16, \\
+    85 &= 5\cdot 16 + 5,   &  16 &= 3\cdot 5 + 1.
+  \end{align*}
+  Sijoittamalla jakojäännökset takaisin saadaan
+  \[
+    1 = 16 - 3\cdot 5 = 16\cdot 16 - 3\cdot 85
+    = 149\cdot 101 - 19\cdot 792.
+  \]
+  Avauseksponentiksi voidaan siis valita \(d = 149\).
+\end{solution}
+
 \begin{exercise}
   Sieppaat edellisen tehtävän Sirulle lähetetyn viestin 30. Pura salaus.
 \end{exercise}
