@@ -97,4 +97,83 @@
   \]
 \end{exercise}
 
+\begin{solution}
+  Tehtävän 1 nojalla riittää osoittaa, että integraaliyhtälöllä
+  \[
+    \varphi(x) = y_0 + \int_{x_0}^{x} f[t,\varphi(t)]\,dt,
+    \qquad x \in I,
+  \]
+  on täsmälleen yksi jatkuva ratkaisu \(\varphi\), jolle
+  \(\abs{\varphi(x)-y_0} \leq k\) kaikilla \(x \in I\).
+
+  Olkoon \(C(I)\) välin \(I\) rajoitettujen jatkuvien reaalifunktioiden
+  avaruus varustettuna sup-normilla
+  \(\maxnorm{\varphi} = \sup_{x \in I} \abs{\varphi(x)}\). Asetetaan
+  \[
+    E = \set{\varphi \in C(I) : \abs{\varphi(x)-y_0} \leq k
+    \text{ kaikilla } x \in I}.
+  \]
+  Olkoon \((\varphi_n)\) joukon \(E\) alkioista koostuva jono, joka
+  suppenee sup-normissa kohti funktiota \(\varphi_0 \in C(I)\).
+  Kolmioepäyhtälön nojalla kaikilla \(x \in I\) ja \(n \geq 1\) pätee
+  \[
+    \begin{aligned}
+      \abs{\varphi_0(x)-y_0}
+      &\leq \abs{\varphi_0(x)-\varphi_n(x)} + \abs{\varphi_n(x)-y_0} \\
+      &\leq \maxnorm{\varphi_0-\varphi_n} + k.
+    \end{aligned}
+  \]
+  Kun \(n \to \infty\), oikea puoli lähestyy lukua \(k\).
+  Siis \(\abs{\varphi_0(x)-y_0} \leq k\) kaikilla \(x \in I\), joten
+  \(\varphi_0 \in E\). Näin \(E\) on täydellisen avaruuden \(C(I)\)
+  suljettu osajoukko ja siten täydellinen.
+
+  Määritellään kuvaus \(T\) asettamalla \(T\varphi = \psi\) jokaisella
+  \(\varphi \in E\), missä
+  \[
+    \psi(x) = y_0 + \int_{x_0}^{x} f[t,\varphi(t)]\,dt,
+    \qquad x \in I.
+  \]
+  Koska \((t,\varphi(t)) \in R\) kaikilla \(t \in I\), integrandi
+  \(t \mapsto f[t,\varphi(t)]\) on määritelty ja jatkuva välillä \(I\).
+  Analyysin peruslauseen nojalla myös \(\psi\) on jatkuva välillä \(I\).
+  Oletuksesta \(\abs{f[t,\varphi(t)]} \leq M_0\) seuraa, että kaikilla
+  \(x \in I\)
+  \[
+    \abs{\psi(x)-y_0}
+    = \abs*{\int_{x_0}^{x} f[t,\varphi(t)]\,dt}
+    \leq M_0\abs{x-x_0} \leq M_0h \leq k.
+  \]
+  Siis \(\psi \in E\), joten \(T\) kuvaa joukon \(E\) itseensä.
+
+  Olkoot \(\varphi_1,\varphi_2 \in E\) ja merkitään
+  \(\psi_i = T\varphi_i\), kun \(i=1,2\). Koska
+  \((t,\varphi_i(t)) \in R\) kaikilla \(t \in I\), Lipschitz-ehdon
+  nojalla kaikilla \(x \in I\) pätee
+  \[
+    \begin{aligned}
+      \abs{\psi_2(x)-\psi_1(x)}
+      &= \abs*{\int_{x_0}^{x}
+      \bigl(f[t,\varphi_2(t)]-f[t,\varphi_1(t)]\bigr)\,dt} \\
+      &\leq \abs*{\int_{x_0}^{x} M_1\abs{\varphi_2(t)-\varphi_1(t)}\,dt} \\
+      &\leq M_1\abs{x-x_0}\maxnorm{\varphi_2-\varphi_1} \\
+      &\leq M_1h\maxnorm{\varphi_2-\varphi_1}.
+    \end{aligned}
+  \]
+  Ottamalla supremum muuttujan \(x \in I\) suhteen saadaan
+  \[
+    \maxnorm{T\varphi_2-T\varphi_1}
+    \leq M_1h\maxnorm{\varphi_2-\varphi_1}.
+  \]
+  Koska \(M_1h < 1\), \(T\) on kontraktio täydellisessä avaruudessa
+  \(E\), johon kuuluu vakiofunktio \(x \mapsto y_0\).
+  Kiintopistelauseen nojalla \(T\):llä on yksikäsitteinen kiintopiste
+  \(\varphi \in E\).
+
+  Kiintopisteyhtälöstä saadaan \(\varphi(x_0)=y_0\). Tehtävän 1 nojalla
+  \(T\):n kiintopisteet joukossa \(E\) ovat täsmälleen väitteen
+  mukaiset ratkaisut, sillä derivaatta \(\varphi'(x)=f[x,\varphi(x)]\)
+  on jatkuva.
+\end{solution}
+
 \end{document}
