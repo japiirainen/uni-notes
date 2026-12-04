@@ -35,42 +35,45 @@
   sup-normin \(\maxnorm{\varphi} = \sup_{x \in I} \abs{\varphi(x)}\)
   suhteen.
 
-  Kiinnitetään \(\varphi \in C(I)\) ja merkitään
-  \(H(x,y) = K(x,y)\varphi(y)\) sekä \(F(x) = \int_a^b H(x,y)\,dy\).
-  Kaikilla \(x,x' \in I\) pätee
+  Olkoon \(\varphi \in C(I)\). Kaikilla \(x,x' \in I\) pätee
   \[
-    \abs{F(x') - F(x)}
-    \leq \int_a^b \abs{H(x',y) - H(x,y)}\,dy
-    \leq (b-a)\sup_{y \in I} \abs{H(x',y) - H(x,y)}.
+    \begin{aligned}
+      &\abs{(T\varphi)(x') - (T\varphi)(x)} \\
+      &\quad = \abs*{g(x') - g(x) + \lambda \int_a^b
+      \bigl(K(x',y) - K(x,y)\bigr)\varphi(y)\,dy} \\
+      &\quad \leq \abs{g(x') - g(x)} + \abs{\lambda} \int_a^b
+      \abs{K(x',y) - K(x,y)}\abs{\varphi(y)}\,dy \\
+      &\quad \leq \abs{g(x') - g(x)} + \abs{\lambda}\maxnorm{\varphi}
+      \int_a^b \abs{K(x',y) - K(x,y)}\,dy \\
+      &\quad \leq \abs{g(x') - g(x)} + \abs{\lambda}(b-a)\maxnorm{\varphi}
+      \sup_{y \in I} \abs{K(x',y) - K(x,y)}.
+    \end{aligned}
   \]
-  Koska \(H\) on jatkuva kompaktissa joukossa \(S\), se on tasaisesti
-  jatkuva. Supremum lähestyy siis nollaa, kun \(x' \to x\) välillä \(I\).
-  Siten \(F\) on jatkuva, joten \(T\varphi = g + \lambda F \in C(I)\).
+  Jatkuva funktio \(K\) on kompaktissa joukossa \(S\) tasaisesti jatkuva.
+  Koska myös \(g\) on jatkuva, oikea puoli lähestyy nollaa, kun
+  \(x' \to x\). Siis \(T\varphi \in C(I)\).
 
-  Asetetaan \(M_K = \max_{(x,y) \in S} \abs{K(x,y)}\). Olkoot
-  \(\varphi_1,\varphi_2 \in C(I)\). Tällöin jokaisella \(x \in I\)
+  Olkoot \(\varphi_1,\varphi_2 \in C(I)\). Jokaisella \(x \in I\) pätee
   \[
     \begin{aligned}
       \abs{(T\varphi_1)(x) - (T\varphi_2)(x)}
       &= \abs*{\lambda \int_a^b K(x,y)
       \bigl(\varphi_1(y) - \varphi_2(y)\bigr)\,dy} \\
-      &\leq \abs{\lambda} M_K \int_a^b
-      \abs{\varphi_1(y) - \varphi_2(y)}\,dy \\
-      &\leq \abs{\lambda} M_K (b-a)
-      \maxnorm{\varphi_1 - \varphi_2}.
+      &\leq \abs{\lambda}\maxnorm{\varphi_1 - \varphi_2}
+      \int_a^b \abs{K(x,y)}\,dy.
     \end{aligned}
   \]
   Ottamalla supremum muuttujan \(x \in I\) suhteen saadaan
   \[
     \maxnorm{T\varphi_1 - T\varphi_2}
     \leq q \maxnorm{\varphi_1 - \varphi_2},
-    \qquad q = \abs{\lambda} M_K (b-a).
+    \qquad q = \abs{\lambda} \sup_{x \in I} \int_a^b \abs{K(x,y)}\,dy.
   \]
 
-  Kun \(\abs{\lambda}\) on riittävän pieni, \(q < 1\). Tällöin
-  \(T \colon C(I) \to C(I)\) on kontraktio millä tahansa vakiolla
-  \(k \in (q,1)\). Kiintopistelauseen nojalla \(T\):llä on siis
-  täsmälleen yksi kiintopiste avaruudessa \(C(I)\). Yhtälö
+  Koska \(K\) on rajoitettu, \(q < 1\), kun \(\abs{\lambda}\) on riittävän
+  pieni. Tällöin \(T \colon C(I) \to C(I)\) on kontraktio, joten Banachin
+  kiintopistelauseen nojalla \(T\):llä on täsmälleen yksi kiintopiste
+  avaruudessa \(C(I)\). Yhtälö
   \(T\varphi = \varphi\) on yhtäpitävä annetun integraaliyhtälön
   kanssa, joten integraaliyhtälöllä on täsmälleen yksi jatkuva ratkaisu.
 \end{solution}
