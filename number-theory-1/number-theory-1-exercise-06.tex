@@ -149,6 +149,34 @@ print(f"{N} = {r + s} * {r - s}")
   \end{enumerate}
 \end{exercise}
 
+\begin{solution}
+  \leavevmode\par
+  \begin{enumerate}[label=(\alph*), topsep=0.35em]
+    \item Olkoon \(a \in \ZZ\). Koska \(p\) ja \(q\) ovat erisuuria
+      alkulukuja, saadaan \(\varphi(n) = (p - 1)(q - 1)\).
+
+      Tarkastellaan ensin kongruenssia modulo \(p\). Jos \(p \mid a\),
+      niin \(a^{\varphi(n) + 1} \equiv a \equiv 0 \pmod{p}\).
+      Jos taas \(p \nmid a\), Fermat'n pienen lauseen nojalla
+      \(a^{p - 1} \equiv 1 \pmod{p}\), joten
+      \[
+        a^{\varphi(n) + 1} = a\left(a^{p - 1}\right)^{q - 1}
+        \equiv a \pmod{p}.
+      \]
+      Vaihtamalla \(p\):n ja \(q\):n roolit saadaan myös
+      \(a^{\varphi(n) + 1} \equiv a \pmod{q}\).
+
+      Koska \(p\) ja \(q\) ovat keskenään jaottomia, kiinalaisen
+      jäännöslauseen nojalla kongruenssiparilla
+      \(x \equiv a \pmod{p}\) ja \(x \equiv a \pmod{q}\) on täsmälleen
+      yksi ratkaisuluokka modulo \(pq\). Sekä \(a\) että
+      \(a^{\varphi(n) + 1}\) toteuttavat molemmat kongruenssit, joten
+      \[
+        a^{\varphi(n) + 1} \equiv a \pmod{n}. \qedhere
+      \]
+  \end{enumerate}
+\end{solution}
+
 \begin{exercise}
   Samppa ja Halti käyttävät Diffie-Hellmannin avaimenvaihtoa
   primitiivijuurella 2 modulo 19. Sampan eksponentti on \(s\) ja Haltin
