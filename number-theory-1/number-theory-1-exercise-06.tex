@@ -103,6 +103,38 @@
   tekijät sattuvat olemaan lähellä toisiaan.)
 \end{exercise}
 
+\begin{solution}
+  Käytetään Fermat'n tekijöihinjakoa. Etsitään luvulle \(N = 537253\)
+  esitys neliöiden erotuksena \(N = r^2 - s^2 = (r - s)(r + s)\).
+  Koska \(732^2 < N < 733^2\), aloitetaan arvosta
+  \(r = \lceil\sqrt{N}\rceil = 733\). Heti ensimmäisellä yrityksellä saadaan
+  \[
+    733^2 - 537253 = 36 = 6^2,
+    \qquad
+    537253 = (733 - 6)(733 + 6) = 727\cdot 739.
+  \]
+  Molemmat tekijät ovat alkulukuja. Koska \(\sqrt{739} < 28\), riittää
+  tarkistaa, ettei kumpikaan ole jaollinen millään alkuluvulla
+  \(2, 3, 5, 7, 11, 13, 17, 19, 23\).
+
+  Sama lasku voidaan tehdä seuraavalla Python-ohjelmalla. Ohjelma kasvattaa
+  lukua \(r\) yhdellä, kunnes \(r^2 - N\) on kokonaisluvun neliö.
+\begin{verbatim}
+from itertools import count
+from math import isqrt
+
+N = 537253
+for r in count(isqrt(N - 1) + 1):
+    s = isqrt(r**2 - N)
+    if r**2 - s**2 == N:
+        break
+
+print(f"{N} = {r + s} * {r - s}")
+\end{verbatim}
+  Tässä silmukka päättyy heti arvolla \(r = 733\), ja ohjelma tulostaa
+  \verb|537253 = 739 * 727|.
+\end{solution}
+
 \begin{exercise}
   \leavevmode\par
   \begin{enumerate}[label=(\alph*), topsep=0.35em]
