@@ -18,22 +18,24 @@
 \end{exercise}
 
 \begin{solution}
-  RSA-salauksessa lasketaan \(40^{37}\bmod 551\). Eksponentin
-  binääriesitys on \(37 = (100101)_2 = 32 + 4 + 1\), joten tarvitsemme
-  potenssien \(40^{32}\), \(40^4\) ja \(40\) jakojäännökset modulo 551.
+  RSA-salauksessa lasketaan luvun \(40^{37}\) jakojäännös jaettaessa
+  luvulla \(551\). Eksponentin binääriesitys on \(37 = (100101)_2 =
+  32 + 4 + 1\),
+  joten tarvitsemme potenssien \(40^{32}\), \(40^4\) ja \(40\)
+  jakojäännökset modulo 551.
   Lasketaan ne neliöimällä edellinen tulos ja pelkistämällä se modulo 551
   jokaisessa vaiheessa.
   \begin{align*}
-    40^2    &= 1600 \equiv 498 \equiv -53 \pmod{551}, \\
-    40^4    &\equiv (-53)^2 \equiv 54 \pmod{551}, \\
-    40^8    &\equiv 54^2 \equiv 161 \pmod{551}, \\
-    40^{16} &\equiv 161^2 \equiv 24 \pmod{551}, \\
-    40^{32} &\equiv 24^2 \equiv 25 \pmod{551}.
+    40^2    &= 1600 \equiv 498 \equiv -53 \pod{551}, \\
+    40^4    &\equiv (-53)^2 \equiv 54 \pod{551}, \\
+    40^8    &\equiv 54^2 \equiv 161 \pod{551}, \\
+    40^{16} &\equiv 161^2 \equiv 24 \pod{551}, \\
+    40^{32} &\equiv 24^2 \equiv 25 \pod{551}.
   \end{align*}
   Lopuksi kerrotaan tarvittavat jakojäännökset.
   \[
     40^{37} = 40^{32}\cdot 40^4\cdot 40
-    \equiv 25\cdot 54\cdot 40 = 54000 \equiv 2 \pmod{551}.
+    \equiv 25\cdot 54\cdot 40 = 54000 \equiv 2 \pod{551}.
   \]
   Salattu viesti on siis \(2\).
 \end{solution}
@@ -45,7 +47,7 @@
 
 \begin{solution}
   Avauseksponentti \(d\) toteuttaa kongruenssin
-  \(101d \equiv 1 \pmod{\varphi(851)}\).
+  \(101d \equiv 1 \pod{\varphi(851)}\).
   Etsitään luvulle \(851\) esitys neliöiden erotuksena \(r^2 - s^2\).
   Koska \(29^2 < 851 < 30^2\), pienin mahdollinen positiivinen
   kokonaisluku \(r\) on \(30\). Nyt \(30^2 - 851 = 49 = 7^2\), joten
@@ -55,7 +57,7 @@
   Koska \(23\) ja \(37\) ovat alkulukuja, saadaan
   \(\varphi(851) = (23 - 1)(37 - 1) = 792\).
 
-  Ratkaistaan kongruenssi \(101d \equiv 1 \pmod{792}\) laajennetulla
+  Ratkaistaan kongruenssi \(101d \equiv 1 \pod{792}\) laajennetulla
   Eukleideen algoritmilla. Jakojäännökset saadaan yhtälöistä
   \begin{align*}
     792 &= 7\cdot 101 + 85, & 101 &= 85 + 16, \\
@@ -75,23 +77,23 @@
 
 \begin{solution}
   Edellisessä tehtävässä saatiin avauseksponentiksi \(d = 149\), joten
-  avausfunktio on \(\psi(x) = x^{149}\bmod 851\). Koska
-  \(149 = 128 + 16 + 4 + 1\), lasketaan tarvittavat potenssit toistuvalla
-  neliöinnillä modulo \(851\).
+  avausfunktio \(\psi(x)\) antaa luvun \(x^{149}\) jakojäännöksen
+  jaettaessa luvulla \(851\). Koska \(149 = 128 + 16 + 4 + 1\),
+  lasketaan tarvittavat potenssit toistuvalla neliöinnillä modulo \(851\).
   \begin{align*}
-    30^2     &= 900 \equiv 49 \pmod{851}, \\
-    30^4     &\equiv 49^2 \equiv 699 \equiv -152 \pmod{851}, \\
-    30^8     &\equiv (-152)^2 \equiv 127 \pmod{851}, \\
-    30^{16}  &\equiv 127^2 \equiv 811 \equiv -40 \pmod{851}, \\
-    30^{32}  &\equiv (-40)^2 \equiv 749 \equiv -102 \pmod{851}, \\
-    30^{64}  &\equiv (-102)^2 \equiv 192 \pmod{851}, \\
-    30^{128} &\equiv 192^2 \equiv 271 \pmod{851}.
+    30^2     &= 900 \equiv 49 \pod{851}, \\
+    30^4     &\equiv 49^2 \equiv 699 \equiv -152 \pod{851}, \\
+    30^8     &\equiv (-152)^2 \equiv 127 \pod{851}, \\
+    30^{16}  &\equiv 127^2 \equiv 811 \equiv -40 \pod{851}, \\
+    30^{32}  &\equiv (-40)^2 \equiv 749 \equiv -102 \pod{851}, \\
+    30^{64}  &\equiv (-102)^2 \equiv 192 \pod{851}, \\
+    30^{128} &\equiv 192^2 \equiv 271 \pod{851}.
   \end{align*}
   Kerrotaan tarvittavat jakojäännökset.
   \begin{align*}
     30^{149} &= 30^{128}\cdot 30^{16}\cdot 30^4\cdot 30 \\
     &\equiv 271\cdot 811\cdot 699\cdot 30
-    \equiv 271\cdot 123\cdot 30 \equiv 65 \pmod{851}.
+    \equiv 271\cdot 123\cdot 30 \equiv 65 \pod{851}.
   \end{align*}
   Alkuperäinen viesti on siis \(65\).
 \end{solution}
@@ -139,13 +141,13 @@ print(f"{N} = {r + s} * {r - s}")
       Todista Fermat'n pienen lauseen ja kiinalaisen jäännöslauseen avulla,
       että
       \[
-        a^{\varphi(n)+1} \equiv a \pmod{n}
+        a^{\varphi(n)+1} \equiv a \pod{n}
       \]
       kaikilla kokonaisluvuilla \(a\). (Huomaa, että jos \(\syt(a, n) = 1\),
         tämä on suora seuraus Eulerin lauseesta. Nyt on käsiteltävä siis myös
       tapaus, jossa \(\syt(a, n) \ne 1\).)
     \item Anna esimerkki luvusta \(n\), jolla ei päde
-      \(a^{\varphi(n)+1} \equiv a \pmod{n}\) kaikilla kokonaisluvuilla \(a\).
+      \(a^{\varphi(n)+1} \equiv a \pod{n}\) kaikilla kokonaisluvuilla \(a\).
   \end{enumerate}
 \end{exercise}
 
@@ -156,23 +158,23 @@ print(f"{N} = {r + s} * {r - s}")
       alkulukuja, saadaan \(\varphi(n) = (p - 1)(q - 1)\).
 
       Tarkastellaan ensin kongruenssia modulo \(p\). Jos \(p \mid a\),
-      niin \(a^{\varphi(n) + 1} \equiv a \equiv 0 \pmod{p}\).
+      niin \(a^{\varphi(n) + 1} \equiv a \equiv 0 \pod{p}\).
       Jos taas \(p \nmid a\), Fermat'n pienen lauseen nojalla
-      \(a^{p - 1} \equiv 1 \pmod{p}\), joten
+      \(a^{p - 1} \equiv 1 \pod{p}\), joten
       \[
         a^{\varphi(n) + 1} = a\left(a^{p - 1}\right)^{q - 1}
-        \equiv a \pmod{p}.
+        \equiv a \pod{p}.
       \]
       Vaihtamalla \(p\):n ja \(q\):n roolit saadaan myös
-      \(a^{\varphi(n) + 1} \equiv a \pmod{q}\).
+      \(a^{\varphi(n) + 1} \equiv a \pod{q}\).
 
       Koska \(p\) ja \(q\) ovat keskenään jaottomia, kiinalaisen
       jäännöslauseen nojalla kongruenssiparilla
-      \(x \equiv a \pmod{p}\) ja \(x \equiv a \pmod{q}\) on täsmälleen
+      \(x \equiv a \pod{p}\) ja \(x \equiv a \pod{q}\) on täsmälleen
       yksi ratkaisuluokka modulo \(pq\). Sekä \(a\) että
       \(a^{\varphi(n) + 1}\) toteuttavat molemmat kongruenssit, joten
       \[
-        a^{\varphi(n) + 1} \equiv a \pmod{n}. \qedhere
+        a^{\varphi(n) + 1} \equiv a \pod{n}. \qedhere
       \]
     \item Olkoon \(n = 4\). Tällöin \(\varphi(n) = 2\). Huomataan, että
       \[
@@ -188,5 +190,25 @@ print(f"{N} = {r + s} * {r - s}")
   Halti luvun 3. Määritä Sampan ja Haltin salaiset eksponentit sekä
   yhteinen avain.
 \end{exercise}
+
+\begin{solution}
+  Julkisista arvoista saadaan kongruenssit \(2^s \equiv 15 \pod{19}\)
+  ja \(2^h \equiv 3 \pod{19}\). Koska \(2^8 = 256 \equiv 9 \pod{19}\),
+  pätee \(2^9 \equiv -1 \pod{19}\). Nyt \(15 \equiv -4 \pod{19}\) ja
+  \(3 \equiv -16 \pod{19}\), joten
+  \begin{align*}
+    2^{11} &= 2^9 \cdot 2^2 \equiv -4 \equiv 15 \pod{19}, \\
+    2^{13} &= 2^9 \cdot 2^4 \equiv -16 \equiv 3 \pod{19}.
+  \end{align*}
+  Koska \(2\) on primitiivijuuri modulo \(19\), sen kertaluku on \(18\).
+  Pienimmät positiiviset ratkaisut ovat siis \(s = 11\) ja \(h = 13\).
+
+  Toistuvalla neliöinnillä saadaan \(3^2 = 9\), \(3^4 \equiv 5 \pod{19}\)
+  ja \(3^8 \equiv 6 \pod{19}\). Yhteinen avain on \(10\), sillä
+  \[
+    3^{11} = 3^8\cdot 3^2\cdot 3 \equiv 6\cdot 9\cdot 3
+    = 162 \equiv 10 \pod{19}. \qedhere
+  \]
+\end{solution}
 
 \end{document}
